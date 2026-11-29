@@ -89,6 +89,70 @@
   .pill {
     @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-semibold text-ink-soft;
   }
+  /* 3D photo frames ------------------------------------------------------ */
+  .tilt {
+    perspective: 1200px;
+    perspective-origin: 50% 45%;
+  }
+  .tilt-inner {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--tz, 1));
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .tilt[data-active="true"] .tilt-inner {
+    --tz: 1.025;
+    transition: transform 0.09s linear;
+  }
+  .tilt-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      460px circle at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 244, 222, 0.52),
+      rgba(255, 240, 214, 0.12) 45%,
+      transparent 62%
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .tilt[data-active="true"] .tilt-glare {
+    opacity: 1;
+  }
+  .depth-1 {
+    transform: translateZ(26px);
+  }
+  .depth-2 {
+    transform: translateZ(48px);
+  }
+  .depth-3 {
+    transform: translateZ(74px);
+  }
+  .tilt[data-idle="true"] .tilt-inner {
+    animation: idle-sway 12s ease-in-out infinite;
+  }
+  .tilt[data-active="true"] .shadow-lift,
+  .tilt[data-active="true"] .card {
+    box-shadow: 0 60px 90px -52px rgba(32, 27, 22, 0.68);
+  }
+  @keyframes idle-sway {
+    0%, 100% { transform: rotateX(1.4deg) rotateY(-2.6deg) scale(1.004); }
+    50% { transform: rotateX(-1.4deg) rotateY(2.6deg) scale(1.004); }
+  }
+  .float-soft {
+    animation: float-soft 7s ease-in-out infinite;
+  }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tilt-inner { transform: none !important; }
+    .float-soft { animation: none; }
+  }
   .link {
     @apply font-medium text-ink underline decoration-gold/50 decoration-1 underline-offset-4 hover:decoration-gold;
   }

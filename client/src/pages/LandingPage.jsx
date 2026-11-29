@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
 import { Photo } from '../components/Photo';
+import { Tilt3D } from '../components/Tilt3D';
 import { ArrowRight, Calendar, Check, Heart, Link as LinkIcon, Lock, Photo as PhotoIcon, Shield, Upload, Users } from '../components/Icons';
 
 const marquee = [
@@ -59,36 +60,41 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative animate-fade-up [animation-delay:120ms]">
+        <Tilt3D className="relative animate-fade-up [animation-delay:120ms]" max={12}>
           <div className="relative rounded-[26px] border border-line/80 bg-paper p-2 shadow-lift">
             <Photo
               src="/images/hero.jpg"
               alt="Mariés sénégalais dans une cour fleurie, lumière de fin de journée"
               className="h-[340px] rounded-[20px] sm:h-[430px] lg:h-[480px]"
-              imgClassName="scale-[1.02] transition-transform duration-[1200ms] hover:scale-100"
+              imgClassName="transition-transform duration-[1400ms] hover:scale-[1.03]"
               priority
             />
-            <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1.5 text-[10.5px] font-medium text-ink-soft shadow-card backdrop-blur">
-              <span className="text-gold">●</span> 247 photos déposées ce jour-là
-            </span>
           </div>
 
-          <div className="absolute -bottom-5 -right-1 w-[196px] rounded-[16px] border border-line bg-paper p-3 shadow-lift sm:-right-4">
-            <div className="flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Collector</p>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#eef3ec] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-[#4c6b4f]">
-                <Lock className="h-2.5 w-2.5" /> privé
-              </span>
-            </div>
-            <p className="display mt-2 text-[17px] leading-tight">Awa & Lamine</p>
-            <p className="mt-0.5 text-[11px] text-muted">20 décembre · Dakar</p>
-            <div className="mt-3 grid grid-cols-3 gap-1.5">
-              {['/images/table.jpg', '/images/guests.jpg', '/images/auth.jpg'].map((src) => (
-                <Photo key={src} src={src} className="h-11 rounded-md" />
-              ))}
+          <span className="absolute left-3 top-3 z-10 depth-2">
+            <span className="float-soft inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1.5 text-[10.5px] font-medium text-ink-soft shadow-card backdrop-blur">
+              <span className="text-gold">●</span> 247 photos déposées ce jour-là
+            </span>
+          </span>
+
+          <div className="absolute -bottom-5 -right-1 z-10 depth-3 sm:-right-4">
+            <div className="float-soft w-[196px] rounded-[16px] border border-line bg-paper p-3 shadow-lift">
+              <div className="flex items-center justify-between">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Collector</p>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#eef3ec] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-[#4c6b4f]">
+                  <Lock className="h-2.5 w-2.5" /> privé
+                </span>
+              </div>
+              <p className="display mt-2 text-[17px] leading-tight">Awa & Lamine</p>
+              <p className="mt-0.5 text-[11px] text-muted">20 décembre · Dakar</p>
+              <div className="mt-3 grid grid-cols-3 gap-1.5">
+                {['/images/table.jpg', '/images/guests.jpg', '/images/auth.jpg'].map((src) => (
+                  <Photo key={src} src={src} className="h-11 rounded-md" />
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </Tilt3D>
       </div>
     </section>
   );
@@ -167,7 +173,7 @@ function Overview() {
           </div>
         </div>
 
-        <div className="relative">
+        <Tilt3D className="relative" max={9} radius={24}>
           <Photo
             src="/images/guests.jpg"
             alt="Invités sénégalais en boubous colorés pendant la réception"
@@ -186,10 +192,12 @@ function Overview() {
             </div>
           </Photo>
 
-          <div className="absolute left-4 top-4 hidden rounded-full border border-ivory/15 bg-ink/80 px-3 py-1.5 text-[10.5px] font-medium text-ivory backdrop-blur sm:flex">
-            <span className="mr-1.5 text-gold-soft">●</span> Dépôt en 3 gestes
+          <div className="absolute left-4 top-4 z-10 hidden depth-2 sm:block">
+            <span className="inline-flex rounded-full border border-ivory/15 bg-ink/80 px-3 py-1.5 text-[10.5px] font-medium text-ivory backdrop-blur">
+              <span className="mr-1.5 text-gold-soft">●</span> Dépôt en 3 gestes
+            </span>
           </div>
-        </div>
+        </Tilt3D>
       </div>
     </section>
   );
@@ -234,7 +242,7 @@ function CollectorSection() {
           </Link>
         </div>
 
-        <div className="card overflow-hidden">
+        <Tilt3D className="card overflow-hidden" max={8} radius={22}>
           <div className="flex items-center justify-between border-b border-line/80 px-5 py-4">
             <div className="flex items-center gap-2.5">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-[11px] font-semibold text-ivory">AL</span>
@@ -267,7 +275,7 @@ function CollectorSection() {
               <Check className="h-3 w-3" /> Album actif
             </span>
           </div>
-        </div>
+        </Tilt3D>
       </div>
     </section>
   );
