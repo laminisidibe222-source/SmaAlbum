@@ -3,22 +3,140 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SmaAlbum — Collector photo de mariage au Sénégal · 5 000 FCFA</title>
     <meta
       name="description"
-      content="SmaAlbum — le collector photo des mariages. Vos invités déposent leurs photos dans un album privé, en un lien. 5 000 FCFA par mariage."
+      content="SmaAlbum réunit les photos de votre mariage dans un album privé. Vos invités déposent leurs photos par un simple lien, sans application. 5 000 FCFA une seule fois, paiement SasPay."
     />
+    <link rel="canonical" href="https://smaalbum.vercel.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="SmaAlbum" />
     <meta name="theme-color" content="#FAF7F1" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SmaAlbum" />
+    <meta property="og:locale" content="fr_SN" />
+    <meta property="og:url" content="https://smaalbum.vercel.app/" />
+    <meta property="og:title" content="SmaAlbum — Le collector photo des mariages" />
+    <meta
+      property="og:description"
+      content="Un lien, vos invités, toutes vos photos au même endroit. Album privé, 5 000 FCFA une seule fois."
+    />
+    <meta property="og:image" content="https://smaalbum.vercel.app/og-smaalbum.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SmaAlbum — collector photo de mariage" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SmaAlbum — Le collector photo des mariages" />
+    <meta
+      name="twitter:description"
+      content="Vos invités déposent leurs photos dans un album privé, en un lien. 5 000 FCFA une seule fois."
+    />
+    <meta name="twitter:image" content="https://smaalbum.vercel.app/og-smaalbum.jpg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>SmaAlbum — Le collector photo des mariages</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://smaalbum.vercel.app/#organization",
+            "name": "SmaAlbum",
+            "url": "https://smaalbum.vercel.app/",
+            "logo": "https://smaalbum.vercel.app/og-smaalbum.jpg",
+            "email": "bonjour@smaalbum.app",
+            "description": "Collector photo de mariage : un lien privé pour que les invités déposent leurs photos.",
+            "areaServed": { "@type": "Country", "name": "Sénégal" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Dakar", "addressCountry": "SN" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://smaalbum.vercel.app/#website",
+            "url": "https://smaalbum.vercel.app/",
+            "name": "SmaAlbum",
+            "inLanguage": "fr-SN",
+            "publisher": { "@id": "https://smaalbum.vercel.app/#organization" }
+          },
+          {
+            "@type": "Service",
+            "name": "Collector photo de mariage SmaAlbum",
+            "serviceType": "Collecte et partage de photos de mariage",
+            "provider": { "@id": "https://smaalbum.vercel.app/#organization" },
+            "areaServed": { "@type": "Country", "name": "Sénégal" },
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "XOF",
+              "availability": "https://schema.org/InStock",
+              "url": "https://smaalbum.vercel.app/inscription"
+            },
+            "description": "Un collector privé par mariage : lien partageable, dépôt des photos par les invités, jusqu'à 400 photos, paiement unique."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Pourquoi payer avant de créer le collector ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Les 5 000 FCFA couvrent le stockage des photos et la mise en ligne du collector : l'album reste privé, sans publicité."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Les invités doivent-ils installer une application ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Non. Ils reçoivent un lien, l'ouvrent dans leur navigateur, choisissent leurs photos et les déposent. Aucun compte n'est demandé aux invités."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Qui peut voir les photos ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Seules les personnes qui ont le lien du collector. Les albums ne sont pas indexés par les moteurs de recherche."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Combien de photos puis-je garder ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Jusqu'à 400 photos par collector, compressées dans le navigateur pour rester nettes et rapides à télécharger."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>SmaAlbum — le collector photo des mariages</h1>
+      <p>
+        SmaAlbum réunit les photos de votre mariage dans un album privé. Vos invités déposent leurs photos par un
+        simple lien, sans application. 5 000 FCFA une seule fois, paiement SasPay. L'application a besoin de
+        JavaScript : ouvrez <a href="https://smaalbum.vercel.app/inscription">smaalbum.vercel.app</a> dans un
+        navigateur récent.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

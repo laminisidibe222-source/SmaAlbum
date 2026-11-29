@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Espace privé et API : rien à indexer
+Disallow: /tableau-de-bord
+Disallow: /nouveau
+Disallow: /collecteur/
+Disallow: /paiement/
+Disallow: /api/
+
+Sitemap: https://smaalbum.vercel.app/sitemap.xml

@@ -8,6 +8,7 @@ import CollectorPage from './pages/CollectorPage';
 import PublicAlbumPage from './pages/PublicAlbumPage';
 import PaymentReturnPage from './pages/PaymentReturnPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { PageMeta } from './components/PageMeta';
 import { Logo } from './components/Logo';
 
 function NotFound() {
@@ -31,15 +32,68 @@ function NotFound() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/connexion" element={<LoginPage />} />
-      <Route path="/inscription" element={<SignupPage />} />
-      <Route path="/paiement/retour" element={<PaymentReturnPage />} />
-      <Route path="/album/:slug" element={<PublicAlbumPage />} />
+      <Route
+        path="/"
+        element={
+          <>
+            <PageMeta
+              title="SmaAlbum — Collector photo de mariage au Sénégal · 5 000 FCFA"
+              description="SmaAlbum réunit les photos de votre mariage dans un album privé. Vos invités déposent leurs photos par un simple lien, sans application. 5 000 FCFA une seule fois, paiement SasPay."
+              path="/"
+            />
+            <LandingPage />
+          </>
+        }
+      />
+      <Route
+        path="/connexion"
+        element={
+          <>
+            <PageMeta
+              title="Connexion — SmaAlbum"
+              description="Connectez-vous pour retrouver vos collectors de mariage et partager le lien avec vos invités."
+              path="/connexion"
+            />
+            <LoginPage />
+          </>
+        }
+      />
+      <Route
+        path="/inscription"
+        element={
+          <>
+            <PageMeta
+              title="Créer un collector photo de mariage — SmaAlbum"
+              description="Créez votre collector en cinq minutes : un lien privé où vos invités déposent leurs photos de mariage. 5 000 FCFA une seule fois."
+              path="/inscription"
+            />
+            <SignupPage />
+          </>
+        }
+      />
+      <Route
+        path="/paiement/retour"
+        element={
+          <>
+            <PageMeta title="Paiement — SmaAlbum" description="Confirmation du paiement du collector." path="/paiement/retour" robots="noindex, nofollow" />
+            <PaymentReturnPage />
+          </>
+        }
+      />
+      <Route
+        path="/album/:slug"
+        element={
+          <>
+            <PageMeta title="Album privé — SmaAlbum" description="Album photo privé partagé par les mariés." path="/album" robots="noindex, nofollow" />
+            <PublicAlbumPage />
+          </>
+        }
+      />
       <Route
         path="/tableau-de-bord"
         element={
           <ProtectedRoute>
+            <PageMeta title="Mes collectors — SmaAlbum" description="Vos collectors de mariage." path="/tableau-de-bord" robots="noindex, nofollow" />
             <DashboardPage />
           </ProtectedRoute>
         }
@@ -48,6 +102,7 @@ export default function App() {
         path="/nouveau"
         element={
           <ProtectedRoute>
+            <PageMeta title="Nouveau mariage — SmaAlbum" description="Créer un collector." path="/nouveau" robots="noindex, nofollow" />
             <NewCollectorPage />
           </ProtectedRoute>
         }
@@ -56,11 +111,20 @@ export default function App() {
         path="/collecteur/:id"
         element={
           <ProtectedRoute>
+            <PageMeta title="Collector — SmaAlbum" description="Votre collector." path="/collecteur" robots="noindex, nofollow" />
             <CollectorPage />
           </ProtectedRoute>
         }
       />
-      <Route path="*" element={<NotFound />} />
+      <Route
+        path="*"
+        element={
+          <>
+            <PageMeta title="Page introuvable — SmaAlbum" description="Cette page n'existe pas." path="/404" robots="noindex, nofollow" />
+            <NotFound />
+          </>
+        }
+      />
     </Routes>
   );
 }
