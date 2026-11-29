@@ -257,9 +257,9 @@ function CollectorSection() {
           </div>
 
           <div className="grid grid-cols-3 gap-2 p-3">
-            <Photo src="/images/table.jpg" alt="Détail de table de réception" className="col-span-2 h-44 rounded-xl" />
-            <Photo src="/images/guests.jpg" alt="Invités sur la piste de danse" className="h-44 rounded-xl" />
-            <Photo src="/images/auth.jpg" alt="Bouquet et bijoux de la mariée" className="h-28 rounded-xl" />
+            <Photo src="/images/ceremony.jpg" alt="Cérémonie de mariage" className="col-span-2 h-44 rounded-xl" />
+            <Photo src="/images/bridesmaids.jpg" alt="Demoiselles d’honneur" className="h-44 rounded-xl" />
+            <Photo src="/images/rings.jpg" alt="Alliances sur un textile bogolan" className="h-28 rounded-xl" />
             <div className="col-span-2 grid place-items-center rounded-xl border border-dashed border-line bg-blush/50">
               <div className="text-center">
                 <Photo className="mx-auto h-5 w-5 text-gold" />
@@ -281,11 +281,64 @@ function CollectorSection() {
   );
 }
 
+function Gallery() {
+  const shots = [
+    { src: '/images/ceremony.jpg', label: 'La cérémonie', span: 'col-span-2 md:col-span-2', h: 'h-[210px] md:h-[320px]' },
+    { src: '/images/couple.jpg', label: 'Les mariés', span: '', h: 'h-[210px] md:h-[320px]' },
+    { src: '/images/bridesmaids.jpg', label: 'Les demoiselles', span: '', h: 'h-[210px] md:h-[320px]' },
+    { src: '/images/rings.jpg', label: 'Les alliances', span: '', h: 'h-[160px] md:h-[190px]' },
+    { src: '/images/guests.jpg', label: 'La fête', span: '', h: 'h-[160px] md:h-[190px]' },
+    { src: '/images/table.jpg', label: 'La table', span: '', h: 'h-[160px] md:h-[190px]' },
+  ];
+
+  return (
+    <section id="galerie" className="mx-auto max-w-[1180px] px-5 py-16 sm:px-8 lg:py-20">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <p className="eyebrow">Les moments</p>
+          <h2 className="display mt-3 max-w-[540px] text-[30px] leading-[1.08] sm:text-[40px]">
+            Des moments,
+            <br />
+            <em className="italic text-gold">pas des fichiers.</em>
+          </h2>
+        </div>
+        <div className="max-w-[260px]">
+          <p className="text-[12.5px] leading-relaxed text-muted">
+            Cérémonie, préparatifs, danse, détails de table : chaque invité photographie une part de la
+            journée. Le collector les rassemble.
+          </p>
+          <Link to="/inscription" className="link mt-3 inline-flex items-center gap-1.5 text-[12.5px]">
+            Ouvrir mon collector <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-9 grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4">
+        {shots.map((shot, index) => (
+          <Photo
+            key={shot.src}
+            src={shot.src}
+            alt={shot.label}
+            className={`${shot.span} ${shot.h} rounded-[18px] border border-line/70`}
+            overlay
+            imgClassName="transition-transform duration-[1600ms] ease-out hover:scale-[1.05]"
+          >
+            <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
+              <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-ivory/85">{shot.label}</span>
+              <span className="text-[10px] text-ivory/50">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+          </Photo>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Steps() {
   const steps = [
-    { n: '01', icon: Users, title: 'Créez votre compte', text: 'Nom, email, mot de passe. Vous êtes dans votre espace en une minute.' },
-    { n: '02', icon: Calendar, title: 'Décrivez le mariage', text: 'Les prénoms, la date, la ville. Puis le paiement de 5 000 FCFA qui ouvre le collector.' },
-    { n: '03', icon: PhotoIcon, title: 'Partagez le lien', text: 'Vos invités déposent leurs photos. Vous les retrouvez toutes, en un seul album.' },
+    { n: '01', icon: Users, photo: '/images/rings.jpg', title: 'Créez votre compte', text: 'Nom, email, mot de passe. Vous êtes dans votre espace en une minute.' },
+    { n: '02', icon: Calendar, photo: '/images/table.jpg', title: 'Décrivez le mariage', text: 'Les prénoms, la date, la ville. Puis le paiement de 5 000 FCFA qui ouvre le collector.' },
+    { n: '03', icon: PhotoIcon, photo: '/images/bridesmaids.jpg', title: 'Partagez le lien', text: 'Vos invités déposent leurs photos. Vous les retrouvez toutes, en un seul album.' },
   ];
 
   return (
@@ -304,16 +357,24 @@ function Steps() {
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {steps.map(({ n, icon: Icon, title, text }) => (
-            <article key={n} className="card p-6 transition-transform duration-300 hover:-translate-y-1">
-              <div className="flex items-center justify-between">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-blush text-gold">
-                  <Icon className="h-[18px] w-[18px]" />
+          {steps.map(({ n, icon: Icon, photo, title, text }) => (
+            <article key={n} className="group card overflow-hidden p-0 transition-transform duration-300 hover:-translate-y-1">
+              <Photo
+                src={photo}
+                alt=""
+                className="h-[150px]"
+                overlay
+                imgClassName="transition-transform duration-[1400ms] group-hover:scale-[1.04]"
+              >
+                <span className="absolute left-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-ivory/90 text-gold backdrop-blur">
+                  <Icon className="h-4 w-4" />
                 </span>
-                <span className="display text-[26px] leading-none text-line">{n}</span>
+                <span className="display absolute bottom-3 right-4 text-[26px] leading-none text-ivory/70">{n}</span>
+              </Photo>
+              <div className="p-5">
+                <h3 className="text-[15px] font-semibold">{title}</h3>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{text}</p>
               </div>
-              <h3 className="mt-5 text-[15px] font-semibold">{title}</h3>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{text}</p>
             </article>
           ))}
         </div>
@@ -477,6 +538,7 @@ export default function LandingPage() {
         <Hero />
         <Marquee />
         <Overview />
+        <Gallery />
         <CollectorSection />
         <Steps />
         <Pricing />
