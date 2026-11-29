@@ -186,7 +186,7 @@ function Overview() {
             </div>
           </Photo>
 
-          <div className="absolute -left-3 top-6 hidden rounded-full border border-ivory/15 bg-ink/85 px-3 py-1.5 text-[10.5px] font-medium text-ivory backdrop-blur sm:flex">
+          <div className="absolute left-4 top-4 hidden rounded-full border border-ivory/15 bg-ink/80 px-3 py-1.5 text-[10.5px] font-medium text-ivory backdrop-blur sm:flex">
             <span className="mr-1.5 text-gold-soft">●</span> Dépôt en 3 gestes
           </div>
         </div>
