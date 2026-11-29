@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
+import { EMAIL, whatsappUrl, phoneLabel } from '../lib/contact';
 
 export function Footer() {
   return (
@@ -35,8 +36,8 @@ export function Footer() {
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">Écrire</p>
             <ul className="mt-4 space-y-2.5 text-[12.5px] text-muted">
-              <li><a href="mailto:bonjour@smaalbum.app" className="hover:text-ink">bonjour@smaalbum.app</a></li>
-              <li><a href="https://wa.me/221770000000" target="_blank" rel="noreferrer" className="hover:text-ink">WhatsApp</a></li>
+              <li><a href={`mailto:${EMAIL}`} className="hover:text-ink">{EMAIL}</a></li>
+              <li><a href={whatsappUrl()} target="_blank" rel="noreferrer" className="hover:text-ink">WhatsApp · {phoneLabel}</a></li>
             </ul>
           </div>
         </div>

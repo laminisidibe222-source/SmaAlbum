@@ -1,4 +1,5 @@
-import { Link, Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
@@ -30,7 +31,11 @@ function NotFound() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const privateArea = ['/tableau-de-bord', '/nouveau', '/collecteur', '/paiement'].some((p) => pathname.startsWith(p));
+
   return (
+    <>
     <Routes>
       <Route
         path="/"
@@ -126,5 +131,7 @@ export default function App() {
         }
       />
     </Routes>
+    {!privateArea && <WhatsAppButton />}
+    </>
   );
 }

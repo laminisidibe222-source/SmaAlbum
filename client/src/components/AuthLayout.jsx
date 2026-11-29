@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
 import { ArrowLeft, Check, Heart, Lock } from './Icons';
+import { whatsappUrl, hasDirectWhatsApp } from '../lib/contact';
 
 export function AuthLayout({ children, quote = 'Chaque photo prise pendant la journée, retrouvée le lendemain.' }) {
   return (
@@ -55,6 +56,16 @@ export function AuthLayout({ children, quote = 'Chaque photo prise pendant la jo
 
           <div className="mx-auto flex w-full max-w-[392px] flex-1 flex-col justify-center py-10 lg:py-14">{children}</div>
 
+          {hasDirectWhatsApp && (
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="mx-auto mb-3 w-full max-w-[392px] text-[11.5px] font-medium text-[#1f7a4d] underline decoration-[#1f7a4d]/30 underline-offset-4 hover:decoration-[#1f7a4d]"
+            >
+              Une question avant de payer ? Écrivez-nous sur WhatsApp.
+            </a>
+          )}
           <p className="mx-auto w-full max-w-[392px] text-[11px] leading-relaxed text-muted">
             En continuant, vous acceptez que vos données soient stockées pour faire fonctionner votre collector.
             Aucune photo n’est publique.

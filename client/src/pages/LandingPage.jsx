@@ -4,6 +4,8 @@ import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
 import { Photo } from '../components/Photo';
 import { Tilt3D } from '../components/Tilt3D';
+import { WhatsAppGlyph } from '../components/WhatsAppButton';
+import { whatsappUrl, hasDirectWhatsApp } from '../lib/contact';
 import { ArrowRight, Calendar, Check, Heart, Link as LinkIcon, Lock, Photo as PhotoIcon, Shield, Upload, Users } from '../components/Icons';
 
 const marquee = [
@@ -57,6 +59,16 @@ function Hero() {
             <span className="inline-flex items-center gap-1.5">
               <Check className="h-3.5 w-3.5 text-gold" /> Privé
             </span>
+            {hasDirectWhatsApp && (
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-[#1f7a4d] underline decoration-[#1f7a4d]/30 underline-offset-4 transition-colors hover:decoration-[#1f7a4d]"
+              >
+                <WhatsAppGlyph className="h-3.5 w-3.5" /> Poser une question
+              </a>
+            )}
           </div>
         </div>
 
@@ -396,6 +408,44 @@ function Steps() {
   );
 }
 
+function Guarantees() {
+  const items = [
+    {
+      icon: Shield,
+      title: 'Album activé, ou remboursé',
+      text: 'Si le collector ne s’ouvre pas, les 5 000 FCFA sont rendus. Sans discussion.',
+    },
+    {
+      icon: Lock,
+      title: 'Paiement par SasPay',
+      text: 'Wave, Orange Money ou carte bancaire. Aucune donnée bancaire ne passe par SmaAlbum.',
+    },
+    {
+      icon: null,
+      title: hasDirectWhatsApp ? 'Un humain sur WhatsApp' : 'Un humain qui répond',
+      text: 'Une question avant le jour J ? On répond le jour même, en français ou en wolof.',
+    },
+  ];
+
+  return (
+    <section className="border-y border-line/80 bg-[#f4efe6]">
+      <div className="mx-auto grid max-w-[1180px] gap-6 px-5 py-10 sm:grid-cols-3 sm:px-8">
+        {items.map(({ icon: Icon, title, text }) => (
+          <div key={title} className="flex gap-3.5">
+            <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-paper text-gold">
+              {Icon ? <Icon className="h-4 w-4" /> : <WhatsAppGlyph className="h-4 w-4 text-[#1f7a4d]" />}
+            </span>
+            <div>
+              <p className="text-[13px] font-semibold text-ink">{title}</p>
+              <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Pricing() {
   return (
     <section id="tarif" className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
@@ -531,9 +581,20 @@ function FinalCta() {
           <Link to="/inscription" className="btn-gold px-7 py-3.5">
             Créer mon collector <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link to="/connexion" className="btn inline-flex border border-ivory/20 px-6 py-3.5 text-ivory hover:bg-ivory/10">
-            J’ai déjà un compte
-          </Link>
+          {hasDirectWhatsApp ? (
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="btn inline-flex border border-ivory/20 px-6 py-3.5 text-ivory hover:bg-ivory/10"
+            >
+              <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" /> Écrire sur WhatsApp
+            </a>
+          ) : (
+            <Link to="/connexion" className="btn inline-flex border border-ivory/20 px-6 py-3.5 text-ivory hover:bg-ivory/10">
+              J’ai déjà un compte
+            </Link>
+          )}
         </div>
       </div>
     </section>
@@ -554,6 +615,7 @@ export default function LandingPage() {
         <Gallery />
         <CollectorSection />
         <Steps />
+        <Guarantees />
         <Pricing />
         <Faq />
         <FinalCta />
