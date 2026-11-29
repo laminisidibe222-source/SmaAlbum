@@ -19,7 +19,7 @@ const marquee = [
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden pt-[68px]">
+    <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute -right-40 top-24 h-[380px] w-[380px] rounded-full bg-champagne/70 blur-[90px]" />
       <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
         <div className="animate-fade-up">

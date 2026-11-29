@@ -30,8 +30,10 @@ export function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-          solid ? 'border-b border-line/80 bg-ivory/90 backdrop-blur-md' : 'border-b border-transparent'
+        className={`sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300 ${
+          solid
+            ? 'border-b border-line/80 bg-ivory/95 shadow-[0_10px_30px_-26px_rgba(32,27,22,0.55)] backdrop-blur-md'
+            : 'border-b border-transparent bg-ivory/70 backdrop-blur-sm'
         }`}
       >
         <div className="mx-auto flex h-[68px] max-w-[1180px] items-center justify-between px-5 sm:px-8">
