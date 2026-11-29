@@ -329,6 +329,19 @@ function Gallery() {
             </div>
           </Photo>
         ))}
+
+        <div className="flex h-[160px] flex-col justify-between rounded-[18px] border border-line bg-blush/70 p-4 md:h-[190px]">
+          <Heart className="h-4 w-4 text-gold" />
+          <p className="display text-[14.5px] leading-snug text-ink">
+            « Chaque invité a vu un moment que nous avons raté. »
+          </p>
+          <div className="flex items-center justify-between">
+            <span className="text-[9.5px] uppercase tracking-[0.14em] text-muted">Awa & Lamine · Dakar</span>
+            <Link to="/inscription" aria-label="Créer mon collector" className="grid h-7 w-7 place-items-center rounded-full bg-ink text-ivory">
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
