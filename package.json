@@ -9,7 +9,7 @@
   "scripts": {
     "dev:api": "node server/src/index.js",
     "dev:web": "npm --prefix client run dev",
-    "build:web": "npm --prefix client install --no-audit --no-fund && npm --prefix client run build"
+    "build:web": "npm --prefix client install --include=dev --no-audit --no-fund && npm --prefix client run build"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
