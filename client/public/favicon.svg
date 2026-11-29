@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SmaAlbum">
+  <rect width="64" height="64" rx="16" fill="#201B16"/>
+  <circle cx="24" cy="26" r="7" fill="none" stroke="#C6A76B" stroke-width="2.4"/>
+  <circle cx="40" cy="26" r="7" fill="none" stroke="#FAF7F1" stroke-width="2.4"/>
+  <path d="M24 30c0 8 4 12 8 12s8-4 8-12" fill="none" stroke="#C6A76B" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M17 46h30" stroke="#FAF7F1" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

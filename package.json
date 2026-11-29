@@ -1,0 +1,17 @@
+{
+  "name": "smaalbum",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SmaAlbum — the wedding photo collector (Neon + SasPay)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev:api": "node server/src/index.js",
+    "dev:web": "npm --prefix client run dev"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.14.0"
+  }
+}

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', 'Times New Roman', Georgia, serif;
+
+  --color-ivory: #faf7f1;
+  --color-paper: #ffffff;
+  --color-ink: #201b16;
+  --color-ink-soft: #4a4139;
+  --color-muted: #6f655a;
+  --color-line: #e7dfd3;
+  --color-champagne: #f1e4d8;
+  --color-gold: #b08d57;
+  --color-gold-soft: #c6a76b;
+  --color-blush: #f7ece4;
+
+  --shadow-card: 0 24px 60px -44px rgba(32, 27, 22, 0.55);
+  --shadow-lift: 0 34px 80px -60px rgba(32, 27, 22, 0.8);
+
+  --animate-marquee: marquee 44s linear infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans;
+  }
+  ::selection {
+    background: #eadfce;
+    color: #201b16;
+  }
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.26em] text-gold;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-ink text-ivory hover:bg-[#332b23];
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-gold text-white hover:bg-[#9c7a47];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 border border-line bg-paper/70 text-ink hover:border-ink/25 hover:bg-paper;
+  }
+  .card {
+    @apply rounded-[22px] border border-line bg-paper shadow-card;
+  }
+  .field {
+    @apply h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[13.5px] text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-gold focus:ring-2 focus:ring-gold/15;
+  }
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-semibold text-ink-soft;
+  }
+  .link {
+    @apply font-medium text-ink underline decoration-gold/50 decoration-1 underline-offset-4 hover:decoration-gold;
+  }
+}
