@@ -63,4 +63,20 @@ function eventStatus(event) {
   return null;
 }
 
-module.exports = { createCheckout, verifyWebhook, eventStatus };
+/**
+ * Reads a checkout session back from SasPay. Used after the redirect so an
+ * album can open even before the webhook lands (or when no webhook secret is
+ * set on the project).
+ */
+async function fetchSession(sessionId) {
+  const res = await fetch(`${config.saspayBaseUrl.replace(/\/+$/, '')}/checkout-sessions/${sessionId}`, {
+    headers: { Authorization: `Bearer ${config.saspayApiKey}` },
+  });
+  if (!res.ok) throw new Error(`SasPay session ${res.status}`);
+  const payload = await res.json().catch(() => null);
+  const data = (payload && (payload.data || payload)) || {};
+  const state = String(data.status || data.payment_status || data.state || '').toLowerCase();
+  return { state, raw: data };
+}
+
+module.exports = { createCheckout, verifyWebhook, eventStatus, fetchSession };

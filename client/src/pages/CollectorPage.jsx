@@ -62,7 +62,7 @@ function Paywall({ album, onPaid }) {
               <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">Paiement unique</p>
               <p className="display mt-1 text-[38px] leading-none">{money(album.amount)} <span className="text-[13px] font-sans font-medium text-muted">FCFA</span></p>
             </div>
-            <span className="pill"><Shield className="h-3.5 w-3.5 text-gold" /> SasPay</span>
+            <span className="pill"><Shield className="h-3.5 w-3.5 text-gold" /> Via SasPay</span>
           </div>
 
           <div className="mt-5 space-y-2 border-y border-line/70 py-4">

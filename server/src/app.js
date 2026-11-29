@@ -5,7 +5,7 @@ const crypto = require('crypto');
 
 const config = require('./env');
 const { q } = require('./db');
-const { createCheckout, verifyWebhook, eventStatus } = require('./pay');
+const { createCheckout, verifyWebhook, eventStatus, fetchSession } = require('./pay');
 
 const app = express();
 const COOKIE = 'smaalbum_session';
@@ -329,6 +329,41 @@ app.post('/api/payments/webhook', async (req, res) => {
   }
 
   res.json({ received: true, matched: 1 });
+});
+
+/** After the SasPay redirect: confirm the session and open the album if paid. */
+app.post('/api/payments/reconcile', requireUser, async (req, res) => {
+  const reference = String(req.body.reference || '');
+  const { rows } = await q(
+    'select p.*, c.provider_token from payments p join collectors c on c.id = p.collector_id where p.reference = $1 and p.user_id = $2',
+    [reference, req.user.sub],
+  );
+  if (!rows.length) return res.status(404).json({ error: 'Paiement introuvable.' });
+
+  const payment = rows[0];
+  if (payment.status === 'succeeded') return res.json({ status: 'paid' });
+  if (config.demoMode || !payment.provider_token) return res.json({ status: 'pending', demo: config.demoMode });
+
+  try {
+    const session = await fetchSession(payment.provider_token);
+    const paid = ['completed', 'complete', 'paid', 'success', 'succeeded', 'confirmed'].includes(session.state);
+
+    if (paid) {
+      await q("update payments set status = 'succeeded' where id = $1", [payment.id]);
+      await q("update collectors set status = 'paid', paid_at = now(), updated_at = now() where id = $1", [payment.collector_id]);
+      return res.json({ status: 'paid' });
+    }
+
+    if (['failed', 'cancelled', 'canceled', 'expired'].includes(session.state)) {
+      await q("update payments set status = 'failed' where id = $1", [payment.id]);
+      return res.json({ status: 'failed' });
+    }
+
+    return res.json({ status: 'pending' });
+  } catch (error) {
+    console.error('[pay] reconcile failed', error.message);
+    return res.json({ status: 'pending' });
+  }
 });
 
 app.get('/api/health', async (_req, res) => {

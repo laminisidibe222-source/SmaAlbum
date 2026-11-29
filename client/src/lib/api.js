@@ -38,6 +38,7 @@ export const api = {
   deletePhoto: (id, photoId) => request(`/api/collectors/${id}/photos/${photoId}`, { method: 'DELETE' }),
 
   publicAlbum: (slug) => request(`/api/public/${slug}`),
+  reconcile: (reference) => request('/api/payments/reconcile', { method: 'POST', body: JSON.stringify({ reference }) }),
 };
 
 export const PRICE_FCFA = 5000;

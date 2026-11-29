@@ -1,4 +1,9 @@
-require('dotenv').config();
+// Local dev reads server/.env; on Vercel the platform injects the same variables.
+try {
+  require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
+} catch {
+  /* dotenv is optional in production */
+}
 
 const bool = (v) => String(v || '').toLowerCase() === 'true';
 
