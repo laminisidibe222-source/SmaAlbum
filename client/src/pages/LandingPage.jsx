@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
-import { ArrowRight, Calendar, Check, Heart, Link as LinkIcon, Lock, Photo, Shield, Upload, Users } from '../components/Icons';
+import { Photo } from '../components/Photo';
+import { ArrowRight, Calendar, Check, Heart, Link as LinkIcon, Lock, Photo as PhotoIcon, Shield, Upload, Users } from '../components/Icons';
 
 const marquee = [
   'Un lien pour tous les invités',
@@ -59,12 +60,13 @@ function Hero() {
         </div>
 
         <div className="relative animate-fade-up [animation-delay:120ms]">
-          <div className="relative overflow-hidden rounded-[26px] border border-line/80 bg-paper p-2 shadow-lift">
-            <img
+          <div className="relative rounded-[26px] border border-line/80 bg-paper p-2 shadow-lift">
+            <Photo
               src="/images/hero.jpg"
-              alt="Mariés dans une lumière douce de fin de journée"
-              className="h-[340px] w-full rounded-[20px] object-cover sm:h-[430px] lg:h-[480px]"
-              loading="eager"
+              alt="Mariés sénégalais dans une cour fleurie, lumière de fin de journée"
+              className="h-[340px] rounded-[20px] sm:h-[430px] lg:h-[480px]"
+              imgClassName="scale-[1.02] transition-transform duration-[1200ms] hover:scale-100"
+              priority
             />
             <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1.5 text-[10.5px] font-medium text-ink-soft shadow-card backdrop-blur">
               <span className="text-gold">●</span> 247 photos déposées ce jour-là
@@ -82,7 +84,7 @@ function Hero() {
             <p className="mt-0.5 text-[11px] text-muted">20 décembre · Dakar</p>
             <div className="mt-3 grid grid-cols-3 gap-1.5">
               {['/images/table.jpg', '/images/guests.jpg', '/images/auth.jpg'].map((src) => (
-                <img key={src} src={src} alt="" className="h-11 w-full rounded-md object-cover" loading="lazy" />
+                <Photo key={src} src={src} className="h-11 rounded-md" />
               ))}
             </div>
           </div>
@@ -106,6 +108,90 @@ function Marquee() {
         </div>
       </div>
     </div>
+  );
+}
+
+function Overview() {
+  const pillars = [
+    {
+      step: '01',
+      title: 'Vous ouvrez le collector',
+      text: 'Un nom, une date, un lieu. Le collector est prêt en cinq minutes.',
+    },
+    {
+      step: '02',
+      title: 'Vos invités déposent',
+      text: 'Un lien à partager. Pas de compte, pas d’application, pas de dossier partagé.',
+    },
+    {
+      step: '03',
+      title: 'Tout reste au même endroit',
+      text: 'Les photos arrivent dans un album privé, à vous, téléchargeables.',
+    },
+  ];
+
+  return (
+    <section id="apercu" className="relative overflow-hidden bg-ink text-ivory">
+      <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-gold/15 blur-[90px]" />
+      <div className="mx-auto grid max-w-[1180px] gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-16">
+        <div>
+          <p className="eyebrow text-gold-soft">Ce que fait SmaAlbum</p>
+          <h2 className="display mt-3 max-w-[520px] text-[30px] leading-[1.08] sm:text-[40px]">
+            Un collector photo,
+            <br />
+            <em className="italic text-gold-soft">pas un dossier partagé.</em>
+          </h2>
+          <p className="mt-4 max-w-[440px] text-[13.5px] leading-relaxed text-ivory/65">
+            Au mariage, les photos finissent sur dix téléphones différents. SmaAlbum leur donne une seule
+            adresse : un collector privé où chacun dépose ce qu’il a pris, et où vous retrouvez tout.
+          </p>
+
+          <div className="mt-8 space-y-0 divide-y divide-ivory/10 border-y border-ivory/10">
+            {pillars.map((p) => (
+              <div key={p.step} className="flex items-baseline gap-4 py-4">
+                <span className="display text-[16px] text-gold-soft">{p.step}</span>
+                <div>
+                  <p className="text-[13.5px] font-semibold text-ivory">{p.title}</p>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-ivory/55">{p.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-ivory/45">
+            <span>Album privé</span>
+            <span className="text-gold-soft">·</span>
+            <span>Invités sans compte</span>
+            <span className="text-gold-soft">·</span>
+            <span>5 000 FCFA une fois</span>
+          </div>
+        </div>
+
+        <div className="relative">
+          <Photo
+            src="/images/guests.jpg"
+            alt="Invités sénégalais en boubous colorés pendant la réception"
+            className="h-[300px] rounded-[24px] border border-ivory/10 sm:h-[360px] lg:h-[420px]"
+            overlay
+            imgClassName="transition-transform duration-[1400ms] hover:scale-[1.04]"
+          >
+            <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/80">Le jour J</p>
+                <p className="display mt-1 text-[20px] leading-tight text-ivory">Ce que vos invités voient.</p>
+              </div>
+              <span className="rounded-full bg-ink/60 px-3 py-1 text-[10px] font-medium text-ivory backdrop-blur">
+                38 invités · 247 photos
+              </span>
+            </div>
+          </Photo>
+
+          <div className="absolute -left-3 top-6 hidden rounded-full border border-ivory/15 bg-ink/85 px-3 py-1.5 text-[10.5px] font-medium text-ivory backdrop-blur sm:flex">
+            <span className="mr-1.5 text-gold-soft">●</span> Dépôt en 3 gestes
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -163,9 +249,9 @@ function CollectorSection() {
           </div>
 
           <div className="grid grid-cols-3 gap-2 p-3">
-            <img src="/images/table.jpg" alt="Détail de table de réception" className="col-span-2 h-44 w-full rounded-xl object-cover" loading="lazy" />
-            <img src="/images/guests.jpg" alt="Invités sur la piste de danse" className="h-44 w-full rounded-xl object-cover" loading="lazy" />
-            <img src="/images/auth.jpg" alt="Bouquet de la mariée" className="h-28 w-full rounded-xl object-cover" loading="lazy" />
+            <Photo src="/images/table.jpg" alt="Détail de table de réception" className="col-span-2 h-44 rounded-xl" />
+            <Photo src="/images/guests.jpg" alt="Invités sur la piste de danse" className="h-44 rounded-xl" />
+            <Photo src="/images/auth.jpg" alt="Bouquet et bijoux de la mariée" className="h-28 rounded-xl" />
             <div className="col-span-2 grid place-items-center rounded-xl border border-dashed border-line bg-blush/50">
               <div className="text-center">
                 <Photo className="mx-auto h-5 w-5 text-gold" />
@@ -191,7 +277,7 @@ function Steps() {
   const steps = [
     { n: '01', icon: Users, title: 'Créez votre compte', text: 'Nom, email, mot de passe. Vous êtes dans votre espace en une minute.' },
     { n: '02', icon: Calendar, title: 'Décrivez le mariage', text: 'Les prénoms, la date, la ville. Puis le paiement de 5 000 FCFA qui ouvre le collector.' },
-    { n: '03', icon: Photo, title: 'Partagez le lien', text: 'Vos invités déposent leurs photos. Vous les retrouvez toutes, en un seul album.' },
+    { n: '03', icon: PhotoIcon, title: 'Partagez le lien', text: 'Vos invités déposent leurs photos. Vous les retrouvez toutes, en un seul album.' },
   ];
 
   return (
@@ -382,6 +468,7 @@ export default function LandingPage() {
       <main>
         <Hero />
         <Marquee />
+        <Overview />
         <CollectorSection />
         <Steps />
         <Pricing />

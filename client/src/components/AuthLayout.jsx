@@ -13,6 +13,7 @@ export function AuthLayout({ children, quote = 'Chaque photo prise pendant la jo
             alt="Bouquet de la mariée dans une lumière douce"
             className="absolute inset-0 h-full w-full object-cover"
           />
+          <span aria-hidden="true" className="grain pointer-events-none absolute inset-0 opacity-[0.18]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#201b16]/92 via-[#201b16]/45 to-[#201b16]/20" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#201b16]/55 via-transparent to-transparent" />
 

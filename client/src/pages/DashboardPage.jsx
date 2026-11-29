@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppShell } from '../components/AppShell';
 import { Alert, Spinner } from '../components/ui';
-import { ArrowRight, Calendar, Check, Lock, Photo, Plus, Upload } from '../components/Icons';
+import { ArrowRight, Calendar, Check, Lock, Photo as PhotoIcon, Plus, Upload } from '../components/Icons';
 import { api, PRICE_FCFA } from '../lib/api';
+import { Photo } from '../components/Photo';
 import { useAuth } from '../context/AuthContext';
 
 const money = (value) => new Intl.NumberFormat('fr-FR').format(value).replace(/\u202f/g, ' ');
@@ -27,7 +28,7 @@ function AlbumCard({ album }) {
           <img src={cover} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
         ) : (
           <div className="grid h-full place-items-center">
-            <Photo className="h-7 w-7 text-gold/60" />
+            <PhotoIcon className="h-7 w-7 text-gold/60" />
           </div>
         )}
         <span
@@ -163,7 +164,7 @@ export default function DashboardPage() {
               </Link>
             </div>
             <div className="relative hidden min-h-[260px] md:block">
-              <img src="/images/table.jpg" alt="Détail de table de mariage" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <Photo src="/images/table.jpg" alt="Détail de table de mariage" className="absolute inset-0 h-full w-full" overlay />
             </div>
           </div>
         </div>
