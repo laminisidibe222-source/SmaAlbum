@@ -6,6 +6,15 @@ const crypto = require('crypto');
 const config = require('./env');
 const { q } = require('./db');
 const { createCheckout, verifyWebhook, eventStatus, fetchSession } = require('./pay');
+const { sendMail, ipHash } = require('./mail');
+const {
+  RESET_TTL_MIN,
+  consumeResetToken,
+  issueResetToken,
+  recentResetRequests,
+  resetLimitReason,
+  storePassword,
+} = require('./reset');
 
 const app = express();
 const COOKIE = 'smaalbum_session';
@@ -22,7 +31,17 @@ function readCookie(req, name) {
   return null;
 }
 
-const signToken = (user) => jwt.sign({ sub: user.id, email: user.email }, config.jwtSecret, { expiresIn: '30d' });
+const signToken = (user) =>
+  jwt.sign(
+    {
+      sub: user.id,
+      email: user.email,
+      // Horodatage du dernier changement de mot de passe, en secondes.
+      pca: new Date(user.password_changed_at || Date.now()).getTime(),
+    },
+    config.jwtSecret,
+    { expiresIn: '30d' },
+  );
 
 function setSession(res, user) {
   res.cookie(COOKIE, signToken(user), {
@@ -33,20 +52,32 @@ function setSession(res, user) {
   });
 }
 
-function currentUser(req) {
+async function currentUser(req) {
   const header = req.headers.authorization;
   const bearer = header && header.startsWith('Bearer ') ? header.slice(7) : null;
   const token = readCookie(req, COOKIE) || bearer;
   if (!token) return null;
+  let payload;
   try {
-    return jwt.verify(token, config.jwtSecret);
+    payload = jwt.verify(token, config.jwtSecret);
   } catch {
     return null;
   }
+  // Un mot de passe volé ne doit pas rester valable 30 jours après un reset.
+  try {
+    const { rows } = await q('select password_changed_at from users where id = $1', [payload.sub]);
+    if (!rows.length) return null;
+    const pca = new Date(rows[0].password_changed_at || 0).getTime();
+    if (typeof payload.pca !== 'number' || payload.pca < pca) return null;
+  } catch (err) {
+    console.error('[auth] session check failed', err.message);
+    return null;
+  }
+  return payload;
 }
 
-const requireUser = (req, res, next) => {
-  const user = currentUser(req);
+const requireUser = async (req, res, next) => {
+  const user = await currentUser(req);
   if (!user) return res.status(401).json({ error: 'Connectez-vous pour continuer.' });
   req.user = user;
   next();
@@ -102,7 +133,10 @@ app.post('/api/auth/signup', async (req, res) => {
   if (existing.rowCount) return res.status(409).json({ error: 'Un compte existe déjà avec cet email.' });
 
   const hash = await bcrypt.hash(password, 10);
-  const { rows } = await q('insert into users (name, email, password_hash) values ($1,$2,$3) returning id, name, email', [name, email, hash]);
+  const { rows } = await q(
+    'insert into users (name, email, password_hash) values ($1,$2,$3) returning id, name, email, password_changed_at',
+    [name, email, hash],
+  );
   setSession(res, rows[0]);
   res.status(201).json({ user: rows[0] });
 });
@@ -110,7 +144,10 @@ app.post('/api/auth/signup', async (req, res) => {
 app.post('/api/auth/login', async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
   const password = String(req.body.password || '');
-  const { rows } = await q('select id, name, email, password_hash from users where email = $1', [email]);
+  const { rows } = await q(
+    'select id, name, email, password_hash, password_changed_at from users where email = $1',
+    [email],
+  );
   if (!rows.length) return res.status(401).json({ error: 'Email ou mot de passe incorrect.' });
 
   const ok = await bcrypt.compare(password, rows[0].password_hash);
@@ -126,10 +163,116 @@ app.post('/api/auth/logout', (_req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/auth/me', (req, res) => {
-  const token = currentUser(req);
+app.get('/api/auth/me', async (req, res) => {
+  const token = await currentUser(req);
   if (!token) return res.json({ user: null });
   res.json({ user: { id: token.sub, email: token.email } });
+});
+
+app.post('/api/auth/forgot', async (req, res) => {
+  // Réponse toujours identique (200) : on ne dit jamais si l'adresse existe.
+  const generic = { ok: true, message: 'Si un compte existe pour cette adresse, le lien vient de partir.' };
+  const email = String(req.body.email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Adresse email invalide.' });
+
+  try {
+    const { rows } = await q('select id, email from users where email = $1', [email]);
+    const user = rows[0];
+    if (!user) return res.status(200).json(generic);
+
+    const ip = ipHash(req);
+    const why = resetLimitReason(await recentResetRequests(user.id, ip));
+    if (why) {
+      console.info(`[reset] demande limitée (${why}) pour user=${user.id}`);
+      return res.status(200).json(generic);
+    }
+
+    const token = await issueResetToken(user.id, ip);
+    const base = (process.env.APP_URL || config.clientUrl || `https://${req.headers.host || ''}`).replace(/\/+$/, '');
+    const link = `${base}/reinitialiser?token=${encodeURIComponent(token)}`;
+
+    const text = [
+      'Bonjour,',
+      '',
+      "Quelqu'un a demandé à réinitialiser le mot de passe de votre compte SmaAlbum.",
+      `Ouvrez ce lien dans les ${RESET_TTL_MIN} minutes :`,
+      link,
+      '',
+      "Le lien ne sert qu'une fois. Si vous n'êtes pas à l'origine de la demande, ignorez cet e-mail :",
+      'votre mot de passe actuel reste valable.',
+      '',
+      '— SmaAlbum',
+    ].join('\n');
+
+    const html = `<!doctype html><html lang="fr"><body style="margin:0;padding:28px 16px;background:#FBF7F0;font-family:Inter,Arial,sans-serif;color:#1C1915">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid rgba(28,25,21,.10);border-radius:18px;overflow:hidden">
+    <tr><td style="padding:22px 26px 0">
+      <p style="margin:0;font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#B4562B">SmaAlbum</p>
+      <h1 style="margin:10px 0 0;font:700 23px/1.2 Georgia,serif">Réinitialiser votre mot de passe</h1>
+    </td></tr>
+    <tr><td style="padding:14px 26px 0;font-size:14px;line-height:1.6;color:rgba(28,25,21,.72)">
+      <p style="margin:0 0 12px">Quelqu'un a demandé un nouveau mot de passe pour ce compte. Le lien ne sert qu'une fois et expire dans <strong>${RESET_TTL_MIN} minutes</strong>.</p>
+      <p style="margin:18px 0">
+        <a href="${link}" style="display:inline-block;background:#1C1915;color:#FBF7F0;text-decoration:none;font-weight:700;font-size:14px;padding:13px 20px;border-radius:12px">Choisir un nouveau mot de passe</a>
+      </p>
+      <p style="margin:0 0 6px;font-size:12px;color:rgba(28,25,21,.5)">Si le bouton ne s'ouvre pas, copiez ce lien :</p>
+      <p style="margin:0;font-size:12px;word-break:break-all;color:#B4562B">${link}</p>
+      <p style="margin:18px 0 0;font-size:12.5px;color:rgba(28,25,21,.55)">Vous n'avez rien demandé ? Ignorez cet e-mail : votre mot de passe actuel reste valable.</p>
+    </td></tr>
+    <tr><td style="padding:20px 26px 24px;font-size:11px;color:rgba(28,25,21,.4)">SmaAlbum · aucune photo de votre album n'est incluse dans ce message.</td></tr>
+  </table>
+</body></html>`;
+
+    try {
+      await sendMail({ to: email, subject: 'Réinitialiser votre mot de passe SmaAlbum', text, html });
+    } catch (err) {
+      console.error(`[reset] envoi impossible pour user=${user.id} :`, String(err).slice(0, 200));
+    }
+    return res.status(200).json(generic);
+  } catch (err) {
+    console.error('[forgot]', err);
+    return res.status(503).json({ error: 'Neon injoignable — réessayez dans une minute.' });
+  }
+});
+
+app.post('/api/auth/reset', async (req, res) => {
+  const token = String(req.body.token || '').trim();
+  const password = String(req.body.password || '');
+  if (!token) return res.status(400).json({ error: 'Lien incomplet. Rouvrez le lien reçu par email.' });
+  if (password.length < 8) return res.status(400).json({ error: 'Le mot de passe doit faire au moins 8 caractères.' });
+  if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password))
+    return res.status(400).json({ error: 'Ajoutez au moins une lettre et un chiffre.' });
+
+  try {
+    const userId = await consumeResetToken(token);
+    if (!userId) return res.status(400).json({ error: 'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.' });
+
+    await storePassword(userId, await bcrypt.hash(password, 10));
+    const { rows } = await q('select id, name, email, password_changed_at from users where id = $1', [userId]);
+    const user = rows[0];
+    if (!user) return res.status(400).json({ error: 'Compte introuvable.' });
+
+    // Toutes les sessions précédentes sont mortes (pca) : on en ouvre une neuve.
+    setSession(res, user);
+
+    try {
+      await sendMail({
+        to: user.email,
+        subject: "Votre mot de passe SmaAlbum vient d'être modifié",
+        text:
+          "Votre mot de passe SmaAlbum vient d'être modifié. Toutes les autres sessions ont été fermées.\n\n" +
+          "Si ce n'est pas vous, répondez à cet e-mail immédiatement.",
+        html: `<p style="font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.6;color:#1C1915">Votre mot de passe SmaAlbum vient d'être modifié. <strong>Toutes les autres sessions ont été fermées.</strong></p>`,
+      });
+    } catch {
+      /* l'alerte ne doit jamais bloquer la réinitialisation */
+    }
+
+    res.json({ ok: true, user: { id: user.id, name: user.name, email: user.email } });
+  } catch (err) {
+    console.error('[reset]', err);
+    res.status(503).json({ error: 'Neon injoignable — réessayez dans une minute.' });
+  }
 });
 
 /* ── collectors ───────────────────────────────────────────────────── */

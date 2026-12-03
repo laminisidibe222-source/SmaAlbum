@@ -21,11 +21,25 @@ async function request(path, options = {}) {
   return body;
 }
 
+// Le serveur répond 200 même pour une adresse inconnue : on renvoie le message tel quel.
+const rescue = async (path, email) => {
+  const res = await fetch(`${BASE}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(body.error || `Erreur ${res.status}`, res.status);
+  return body;
+};
+
 export const api = {
   me: () => request('/api/auth/me'),
   signup: (payload) => request('/api/auth/signup', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload) => request('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
   logout: () => request('/api/auth/logout', { method: 'POST' }),
+  forgotPassword: (email) => rescue('/api/auth/forgot', email),
+  resetPassword: (token, password) => request('/api/auth/reset', { method: 'POST', body: JSON.stringify({ token, password }) }),
 
   collectors: () => request('/api/collectors'),
   collector: (id) => request(`/api/collectors/${id}`),
@@ -40,5 +54,9 @@ export const api = {
   publicAlbum: (slug) => request(`/api/public/${slug}`),
   reconcile: (reference) => request('/api/payments/reconcile', { method: 'POST', body: JSON.stringify({ reference }) }),
 };
+
+export const forgotPassword = (email) => rescue('/api/auth/forgot', email);
+export const resetPassword = (token, password) =>
+  request('/api/auth/reset', { method: 'POST', body: JSON.stringify({ token, password }) });
 
 export const PRICE_FCFA = 5000;

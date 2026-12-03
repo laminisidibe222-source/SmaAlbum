@@ -2,6 +2,8 @@ import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
+import ForgotPage from './pages/ForgotPage';
+import ResetPage from './pages/ResetPage';
 import SignupPage from './pages/SignupPage';
 import DashboardPage from './pages/DashboardPage';
 import NewCollectorPage from './pages/NewCollectorPage';
@@ -60,6 +62,34 @@ export default function App() {
               path="/connexion"
             />
             <LoginPage />
+          </>
+        }
+      />
+      <Route
+        path="/mot-de-passe-oublie"
+        element={
+          <>
+            <PageMeta
+              title="Mot de passe oublié — SmaAlbum"
+              description="Recevez un lien pour choisir un nouveau mot de passe et retrouver vos collectors."
+              path="/mot-de-passe-oublie"
+              robots="noindex, nofollow"
+            />
+            <ForgotPage />
+          </>
+        }
+      />
+      <Route
+        path="/reinitialiser"
+        element={
+          <>
+            <PageMeta
+              title="Nouveau mot de passe — SmaAlbum"
+              description="Choisissez un nouveau mot de passe pour votre compte SmaAlbum."
+              path="/reinitialiser"
+              robots="noindex, nofollow"
+            />
+            <ResetPage />
           </>
         }
       />

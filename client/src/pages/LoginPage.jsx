@@ -68,6 +68,12 @@ export default function LoginPage() {
           />
         </Field>
 
+        <div className="flex justify-end">
+          <Link to="/mot-de-passe-oublie" className="text-[11px] font-semibold text-muted transition-colors hover:text-terra">
+            Mot de passe oublié ?
+          </Link>
+        </div>
+
         <button type="submit" className="btn-ink mt-2 w-full py-3.5" disabled={busy}>
           {busy ? <Spinner /> : null}
           {busy ? 'Connexion…' : 'Se connecter'}
