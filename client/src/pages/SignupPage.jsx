@@ -13,7 +13,8 @@ export default function SignupPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const alreadySignedIn = useRef(Boolean(user));
+  // Un visiteur en démo doit pouvoir ouvrir son propre compte : seule une vraie session redirige.
+  const alreadySignedIn = useRef(Boolean(user && !user.isDemo));
 
   useEffect(() => {
     if (alreadySignedIn.current && user) navigate('/tableau-de-bord', { replace: true });

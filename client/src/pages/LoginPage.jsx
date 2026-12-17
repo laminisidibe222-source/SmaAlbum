@@ -17,7 +17,8 @@ export default function LoginPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (user) navigate(next, { replace: true });
+    // En démo, on laisse la page ouverte : se connecter remplace la session de démo.
+    if (user && !user.isDemo) navigate(next, { replace: true });
   }, [user, navigate, next]);
 
   const submit = async (event) => {
