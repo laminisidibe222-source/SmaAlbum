@@ -47,6 +47,9 @@ function Hero() {
             <a href="#comment" className="text-[12.5px] font-medium text-ink-soft underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:text-ink hover:decoration-gold">
               Voir comment ça marche
             </a>
+            <Link to="/demo" className="text-[12.5px] font-semibold text-terra underline decoration-terra/30 decoration-1 underline-offset-[6px] transition-colors hover:decoration-terra">
+              Voir un collector terminé
+            </Link>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[11px] text-muted">

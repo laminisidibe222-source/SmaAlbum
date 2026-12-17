@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppShell } from '../components/AppShell';
+import { DemoTour } from '../components/DemoTour';
 import { Alert, Spinner } from '../components/ui';
 import { ArrowRight, Calendar, Check, Lock, Photo as PhotoIcon, Plus, Upload } from '../components/Icons';
 import { api, PRICE_FCFA } from '../lib/api';
@@ -97,10 +98,18 @@ export default function DashboardPage() {
                 : 'Votre premier collector commence ici.'}
           </p>
         </div>
-        <Link to="/nouveau" className="btn-ink self-start sm:self-auto">
-          <Plus className="h-4 w-4" /> Nouveau mariage
-        </Link>
+        {user?.isDemo ? (
+          <Link to="/inscription" className="btn-ink self-start sm:self-auto">
+            <Plus className="h-4 w-4" /> Créer mon collector
+          </Link>
+        ) : (
+          <Link to="/nouveau" className="btn-ink self-start sm:self-auto">
+            <Plus className="h-4 w-4" /> Nouveau mariage
+          </Link>
+        )}
       </div>
+
+      {user?.isDemo && <DemoTour done={albums?.find((a) => a.status === 'paid')} />}
 
       {error && <div className="mt-6"><Alert>{error}</Alert></div>}
 
@@ -132,14 +141,14 @@ export default function DashboardPage() {
             ))}
 
             <Link
-              to="/nouveau"
+              to={user?.isDemo ? '/inscription' : '/nouveau'}
               className="grid min-h-[240px] place-items-center rounded-[22px] border border-dashed border-gold/40 bg-blush/40 p-6 text-center transition-colors hover:bg-blush/70"
             >
               <div>
                 <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-paper text-gold shadow-card">
                   <Plus className="h-4 w-4" />
                 </span>
-                <p className="mt-3 text-[13.5px] font-semibold">Un autre mariage ?</p>
+                <p className="mt-3 text-[13.5px] font-semibold">{user?.isDemo ? 'Créer le vôtre' : 'Un autre mariage ?'}</p>
                 <p className="mt-1 text-[11.5px] text-muted">{money(PRICE_FCFA)} FCFA · collector privé</p>
               </div>
             </Link>

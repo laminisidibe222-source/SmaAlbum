@@ -2,17 +2,18 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../components/AuthLayout';
 import { Alert, Field, Spinner } from '../components/ui';
-import { ArrowRight } from '../components/Icons';
+import { ArrowRight, Shield } from '../components/Icons';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
-  const { user, login } = useAuth();
+  const { user, login, loginDemo } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const next = location.state?.from || '/tableau-de-bord';
 
   const [form, setForm] = useState({ email: '', password: '' });
   const [busy, setBusy] = useState(false);
+  const [busyDemo, setBusyDemo] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -30,6 +31,18 @@ export default function LoginPage() {
       setError(err.message);
     } finally {
       setBusy(false);
+    }
+  };
+
+  const enterDemo = async () => {
+    setError('');
+    setBusyDemo(true);
+    try {
+      await loginDemo();
+      navigate('/tableau-de-bord', { replace: true });
+    } catch (err) {
+      setError(err.message);
+      setBusyDemo(false);
     }
   };
 
@@ -87,6 +100,17 @@ export default function LoginPage() {
           Créer un compte
         </Link>
       </p>
+
+      <div className="mt-6 rounded-[18px] border border-line bg-paper/70 p-4">
+        <p className="text-[12px] font-semibold text-ink">Vous voulez juste voir ?</p>
+        <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+          Entrez dans le compte de démonstration : un collector terminé, ses photos et son album public.
+        </p>
+        <button type="button" onClick={enterDemo} disabled={busyDemo} className="btn-ghost mt-3 w-full py-2.5 text-[12px]">
+          {busyDemo ? <Spinner /> : <Shield className="h-3.5 w-3.5 text-gold" />}
+          {busyDemo ? 'Ouverture…' : 'Voir la démo'}
+        </button>
+      </div>
     </AuthLayout>
   );
 }

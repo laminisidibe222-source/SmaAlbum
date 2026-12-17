@@ -7,6 +7,7 @@ const config = require('./env');
 const { q } = require('./db');
 const { createCheckout, verifyWebhook, eventStatus, fetchSession } = require('./pay');
 const { sendMail, ipHash } = require('./mail');
+const { publicUser, ensureDemoUser } = require('./demo');
 const {
   RESET_TTL_MIN,
   consumeResetToken,
@@ -65,21 +66,33 @@ async function currentUser(req) {
   }
   // Un mot de passe volé ne doit pas rester valable 30 jours après un reset.
   try {
-    const { rows } = await q('select password_changed_at from users where id = $1', [payload.sub]);
+    const { rows } = await q('select password_changed_at, is_demo from users where id = $1', [payload.sub]);
     if (!rows.length) return null;
     const pca = new Date(rows[0].password_changed_at || 0).getTime();
     if (typeof payload.pca !== 'number' || payload.pca < pca) return null;
+    // Le drapeau vient de la base, pas du jeton : la lecture seule est toujours à jour.
+    return { ...payload, isDemo: !!rows[0].is_demo };
   } catch (err) {
     console.error('[auth] session check failed', err.message);
     return null;
   }
-  return payload;
 }
 
 const requireUser = async (req, res, next) => {
   const user = await currentUser(req);
   if (!user) return res.status(401).json({ error: 'Connectez-vous pour continuer.' });
   req.user = user;
+  next();
+};
+
+/** Le compte de démonstration visite : il ne crée, ne paie et ne supprime rien. */
+const blockDemo = (req, res, next) => {
+  if (req.user && req.user.isDemo) {
+    return res.status(403).json({
+      error: 'Compte de démonstration : lecture seule. Créez votre propre collector pour essayer.',
+      demo: true,
+    });
+  }
   next();
 };
 
@@ -134,18 +147,18 @@ app.post('/api/auth/signup', async (req, res) => {
 
   const hash = await bcrypt.hash(password, 10);
   const { rows } = await q(
-    'insert into users (name, email, password_hash) values ($1,$2,$3) returning id, name, email, password_changed_at',
+    'insert into users (name, email, password_hash) values ($1,$2,$3) returning id, name, email, password_changed_at, is_demo',
     [name, email, hash],
   );
   setSession(res, rows[0]);
-  res.status(201).json({ user: rows[0] });
+  res.status(201).json({ user: publicUser(rows[0]) });
 });
 
 app.post('/api/auth/login', async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
   const password = String(req.body.password || '');
   const { rows } = await q(
-    'select id, name, email, password_hash, password_changed_at from users where email = $1',
+    'select id, name, email, password_hash, password_changed_at, is_demo from users where email = $1',
     [email],
   );
   if (!rows.length) return res.status(401).json({ error: 'Email ou mot de passe incorrect.' });
@@ -153,7 +166,7 @@ app.post('/api/auth/login', async (req, res) => {
   const ok = await bcrypt.compare(password, rows[0].password_hash);
   if (!ok) return res.status(401).json({ error: 'Email ou mot de passe incorrect.' });
 
-  const user = { id: rows[0].id, name: rows[0].name, email: rows[0].email };
+  const user = publicUser(rows[0]);
   setSession(res, user);
   res.json({ user });
 });
@@ -163,10 +176,33 @@ app.post('/api/auth/logout', (_req, res) => {
   res.json({ ok: true });
 });
 
+/**
+ * Entrée dans la démo : ouvre la session du compte `is_demo`, sans mot de passe.
+ * Le compte est en lecture seule (voir blockDemo) et son contenu vient de
+ * server/seed-demo.js.
+ */
+app.post('/api/auth/demo', async (_req, res) => {
+  try {
+    const demo = await ensureDemoUser();
+    setSession(res, demo);
+    res.json({ user: publicUser(demo) });
+  } catch (err) {
+    console.error('[demo]', err.message);
+    res.status(503).json({ error: 'La démonstration est momentanément indisponible. Réessayez dans un instant.' });
+  }
+});
+
 app.get('/api/auth/me', async (req, res) => {
   const token = await currentUser(req);
   if (!token) return res.json({ user: null });
-  res.json({ user: { id: token.sub, email: token.email } });
+  try {
+    const { rows } = await q('select id, name, email, is_demo from users where id = $1', [token.sub]);
+    if (!rows.length) return res.json({ user: null });
+    res.json({ user: publicUser(rows[0]) });
+  } catch (err) {
+    console.error('[auth] me failed', err.message);
+    res.json({ user: null });
+  }
 });
 
 app.post('/api/auth/forgot', async (req, res) => {
@@ -176,7 +212,7 @@ app.post('/api/auth/forgot', async (req, res) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Adresse email invalide.' });
 
   try {
-    const { rows } = await q('select id, email from users where email = $1', [email]);
+    const { rows } = await q('select id, email from users where email = $1 and is_demo = false', [email]);
     const user = rows[0];
     if (!user) return res.status(200).json(generic);
 
@@ -290,7 +326,7 @@ app.get('/api/collectors', requireUser, async (req, res) => {
   res.json({ collectors: rows.map(albumShape) });
 });
 
-app.post('/api/collectors', requireUser, async (req, res) => {
+app.post('/api/collectors', requireUser, blockDemo, async (req, res) => {
   const title = String(req.body.title || '').trim();
   const coupleNames = String(req.body.coupleNames || '').trim() || null;
   const rawDate = req.body.eventDate ? String(req.body.eventDate).slice(0, 10) : '';
@@ -313,13 +349,13 @@ app.get('/api/collectors/:id', requireUser, async (req, res) => {
   const { rows } = await q('select * from collectors where id = $1 and user_id = $2', [req.params.id, req.user.sub]);
   if (!rows.length) return res.status(404).json({ error: 'Collector introuvable.' });
   const photos = await q(
-    'select id, mime, bytes, width, height, created_at from photos where collector_id = $1 order by created_at desc',
+    'select id, data, mime, bytes, width, height, created_at from photos where collector_id = $1 order by created_at desc',
     [req.params.id],
   );
   res.json({ collector: albumShape(rows[0]), photos: photos.rows });
 });
 
-app.post('/api/collectors/:id/pay', requireUser, async (req, res) => {
+app.post('/api/collectors/:id/pay', requireUser, blockDemo, async (req, res) => {
   const { rows } = await q('select * from collectors where id = $1 and user_id = $2', [req.params.id, req.user.sub]);
   if (!rows.length) return res.status(404).json({ error: 'Collector introuvable.' });
   const collector = rows[0];
@@ -359,7 +395,7 @@ app.post('/api/collectors/:id/pay', requireUser, async (req, res) => {
 });
 
 /** Explicit demo activation, only when SasPay is not configured. */
-app.post('/api/collectors/:id/demo-pay', requireUser, async (req, res) => {
+app.post('/api/collectors/:id/demo-pay', requireUser, blockDemo, async (req, res) => {
   if (!config.demoMode) return res.status(404).json({ error: 'Indisponible.' });
   const { rowCount } = await q(
     `update collectors set status = 'paid', paid_at = now(), updated_at = now() where id = $1 and user_id = $2 and status = 'pending'`,
@@ -372,7 +408,7 @@ app.post('/api/collectors/:id/demo-pay', requireUser, async (req, res) => {
 
 /* ── photos ───────────────────────────────────────────────────────── */
 
-app.post('/api/collectors/:id/photos', requireUser, async (req, res) => {
+app.post('/api/collectors/:id/photos', requireUser, blockDemo, async (req, res) => {
   const { rows } = await q('select * from collectors where id = $1 and user_id = $2', [req.params.id, req.user.sub]);
   if (!rows.length) return res.status(404).json({ error: 'Collector introuvable.' });
   if (rows[0].status !== 'paid') return res.status(402).json({ error: 'Ce collector doit être payé avant de recevoir des photos.' });
@@ -405,7 +441,7 @@ app.get('/api/collectors/:id/photos', requireUser, async (req, res) => {
   res.json({ photos: rows });
 });
 
-app.delete('/api/collectors/:id/photos/:photoId', requireUser, async (req, res) => {
+app.delete('/api/collectors/:id/photos/:photoId', requireUser, blockDemo, async (req, res) => {
   const owner = await q('select 1 from collectors where id = $1 and user_id = $2', [req.params.id, req.user.sub]);
   if (!owner.rowCount) return res.status(404).json({ error: 'Collector introuvable.' });
   await q('delete from photos where id = $1 and collector_id = $2', [req.params.photoId, req.params.id]);
@@ -415,7 +451,12 @@ app.delete('/api/collectors/:id/photos/:photoId', requireUser, async (req, res) 
 /* ── public album ─────────────────────────────────────────────────── */
 
 app.get('/api/public/:slug', async (req, res) => {
-  const { rows } = await q('select * from collectors where slug = $1', [req.params.slug]);
+  const { rows } = await q(
+    `select c.*, u.is_demo
+       from collectors c join users u on u.id = c.user_id
+      where c.slug = $1`,
+    [req.params.slug],
+  );
   if (!rows.length) return res.status(404).json({ error: 'Album introuvable.' });
   const collector = rows[0];
   if (collector.status !== 'paid') return res.status(402).json({ error: 'Cet album n’est pas encore actif.' });
@@ -427,7 +468,9 @@ app.get('/api/public/:slug', async (req, res) => {
       eventDate: collector.event_date,
       location: collector.location,
       note: collector.note,
+      demo: !!collector.is_demo,
     },
+    demo: !!collector.is_demo,
     photos: photos.rows,
   });
 });
@@ -475,7 +518,7 @@ app.post('/api/payments/webhook', async (req, res) => {
 });
 
 /** After the SasPay redirect: confirm the session and open the album if paid. */
-app.post('/api/payments/reconcile', requireUser, async (req, res) => {
+app.post('/api/payments/reconcile', requireUser, blockDemo, async (req, res) => {
   const reference = String(req.body.reference || '');
   const { rows } = await q(
     'select p.*, c.provider_token from payments p join collectors c on c.id = p.collector_id where p.reference = $1 and p.user_id = $2',

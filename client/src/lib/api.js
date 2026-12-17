@@ -37,6 +37,7 @@ export const api = {
   me: () => request('/api/auth/me'),
   signup: (payload) => request('/api/auth/signup', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload) => request('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  demoLogin: () => request('/api/auth/demo', { method: 'POST' }),
   logout: () => request('/api/auth/logout', { method: 'POST' }),
   forgotPassword: (email) => rescue('/api/auth/forgot', email),
   resetPassword: (token, password) => request('/api/auth/reset', { method: 'POST', body: JSON.stringify({ token, password }) }),

@@ -57,6 +57,11 @@ export default function PublicAlbumPage() {
           <>
             <div className="text-center">
               <p className="eyebrow">Album de mariage</p>
+              {data.demo && (
+                <p className="mx-auto mt-3 inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-[#fbf4e9] px-3 py-1 text-[11px] font-medium text-[#7d6134]">
+                  Album de démonstration — photos d’exemple
+                </p>
+              )}
               <h1 className="display mx-auto mt-3 max-w-[620px] text-[34px] leading-[1.05] sm:text-[46px]">
                 {data.collector.coupleNames || data.collector.title}
               </h1>

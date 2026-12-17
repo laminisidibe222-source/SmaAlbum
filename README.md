@@ -18,7 +18,8 @@ album.
 | Paywall | Le collector reste `pending` tant que SasPay n'a pas confirmé ; activation par webhook ou par vérification de la session au retour |
 | Collector | Lien partageable, dépôt multiple par glisser-déposer, 400 photos max, suppression, lightbox |
 | Album public | `/album/:slug` — galerie masonry privée par lien, téléchargement d'une photo |
-| Démo | Si `SASPAY_API_KEY` est absente, l'UI le dit clairement et propose une activation sans paiement |
+| Démo (paiement) | Si `SASPAY_API_KEY` est absente, l'UI le dit clairement et propose une activation sans paiement |
+| **Démo (visiteur)** | `/demo` ouvre un compte en **lecture seule** : un collector terminé (payé, 10 photos, album public) et un collector en attente, avec un panneau « parcours » sur le tableau de bord |
 
 ## Stack
 
@@ -70,7 +71,8 @@ MAX_PHOTOS=400
 | Méthode | Route | Rôle |
 | --- | --- | --- |
 | POST | `/api/auth/signup` · `/api/auth/login` · `/api/auth/logout` | compte (cookie `smaalbum_session`) |
-| GET | `/api/auth/me` | session courante |
+| POST | `/api/auth/demo` | ouvre la session du compte de démonstration (`is_demo`, lecture seule) |
+| GET | `/api/auth/me` | session courante (`user.name`, `user.isDemo`) |
 | GET/POST | `/api/collectors` | liste / création (`pending`) |
 | GET | `/api/collectors/:id` | collector + métadonnées photos |
 | POST | `/api/collectors/:id/pay` | ouvre une session SasPay → `{ url }` |
@@ -88,3 +90,21 @@ MAX_PHOTOS=400
 - Les cookies sont `httpOnly`, `sameSite=lax`, `secure` en production.
 - Sur Vercel, l'API tourne comme fonction serverless (`api/index.js`) ; le build du client est poussé dans `client/dist`.
 - Les photos sont stockées dans Neon : au-delà de quelques milliers d'albums, prévoir un stockage objet.
+
+## Compte de démonstration
+
+Un visiteur y entre par `/demo` (ou le lien « Voir la démo » du site). Le serveur ouvre la session
+du compte `demo@smaalbum.sn` (`users.is_demo = true`) : **lecture seule**, toutes les routes qui
+écrivent répondent `403`.
+
+Contenu posé par le script (idempotent) :
+
+```bash
+node --env-file=server/.env server/seed-demo.js
+```
+
+- `Mariage Awa & Lamine` — collector terminé : payé, 10 photos (`tools/demo-photos`), album public
+  `/album/demo-awa-lamine`
+- `Mariage Fatou & Moussa` — collector en attente (montre le début du parcours)
+
+Migrations additives à appliquer sur la base : `server/db/reset.sql` et `server/db/demo.sql`.

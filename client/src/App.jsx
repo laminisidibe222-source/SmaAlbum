@@ -10,6 +10,7 @@ import NewCollectorPage from './pages/NewCollectorPage';
 import CollectorPage from './pages/CollectorPage';
 import PublicAlbumPage from './pages/PublicAlbumPage';
 import PaymentReturnPage from './pages/PaymentReturnPage';
+import DemoPage from './pages/DemoPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { PageMeta } from './components/PageMeta';
 import { Logo } from './components/Logo';
@@ -62,6 +63,19 @@ export default function App() {
               path="/connexion"
             />
             <LoginPage />
+          </>
+        }
+      />
+      <Route
+        path="/demo"
+        element={
+          <>
+            <PageMeta
+              title="Démonstration — SmaAlbum"
+              description="Visitez un collector terminé : les photos déposées par les invités et l’album final."
+              path="/demo"
+            />
+            <DemoPage />
           </>
         }
       />

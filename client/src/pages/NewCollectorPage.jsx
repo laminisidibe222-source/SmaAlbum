@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AppShell } from '../components/AppShell';
 import { Alert, Field, Spinner } from '../components/ui';
 import { ArrowRight, Check, Lock, Shield } from '../components/Icons';
 import { api, PRICE_FCFA } from '../lib/api';
+import { useAuth } from '../context/AuthContext';
 
 const money = (value) => new Intl.NumberFormat('fr-FR').format(value).replace(/\u202f/g, ' ');
 
 export default function NewCollectorPage() {
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ title: '', coupleNames: '', eventDate: '', location: '', note: '' });
   const [busy, setBusy] = useState(false);
@@ -37,6 +39,49 @@ export default function NewCollectorPage() {
       setBusy(false);
     }
   };
+
+  if (user?.isDemo) {
+    return (
+      <AppShell>
+        <div className="mx-auto max-w-[560px]">
+          <p className="eyebrow">Nouveau mariage</p>
+          <h1 className="display mt-2 text-[32px] leading-tight sm:text-[38px]">La création, en vrai, se passe ici.</h1>
+          <p className="mt-2 text-[13px] leading-relaxed text-muted">
+            Sur votre compte, cette page crée le collector en trois étapes.
+          </p>
+
+          <div className="card mt-6 p-6">
+            <ol className="space-y-3">
+              {[
+                ['01', 'Décrire le mariage', 'Nom du collector, date, lieu, un mot pour vos invités.'],
+                ['02', `Régler ${money(PRICE_FCFA)} FCFA`, 'Une seule fois, via SasPay. L’album s’active à la confirmation.'],
+                ['03', 'Partager le lien', 'Vos invités déposent leurs photos — elles arrivent dans l’album.'],
+              ].map(([n, title, text]) => (
+                <li key={n} className="flex gap-3">
+                  <span className="display text-[20px] leading-none text-gold">{n}</span>
+                  <div>
+                    <p className="text-[13px] font-semibold text-ink">{title}</p>
+                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <p className="mt-5 rounded-xl border border-gold/30 bg-[#fbf4e9] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#7d6134]">
+              Compte de démonstration : la création est désactivée ici.
+            </p>
+
+            <Link to="/inscription" className="btn-ink mt-4 w-full py-3.5">
+              Créer mon collector <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/tableau-de-bord" className="btn-ghost mt-2.5 w-full py-3">
+              Voir le collector terminé
+            </Link>
+          </div>
+        </div>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>

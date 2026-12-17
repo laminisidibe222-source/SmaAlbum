@@ -5,12 +5,13 @@ import { Alert, Spinner } from '../components/ui';
 import { Uploader } from '../components/Uploader';
 import { ArrowLeft, ArrowRight, Calendar, Check, Copy, Link as LinkIcon, Lock, Pin, Shield, Trash } from '../components/Icons';
 import { api } from '../lib/api';
+import { useAuth } from '../context/AuthContext';
 
 const money = (value) => new Intl.NumberFormat('fr-FR').format(value).replace(/\u202f/g, ' ');
 const dateLabel = (value) =>
   value ? new Date(value).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }) : null;
 
-function Paywall({ album, onPaid }) {
+function Paywall({ album, onPaid, readOnly = false }) {
   const [busy, setBusy] = useState(false);
   const [demo, setDemo] = useState(false);
   const [error, setError] = useState('');
@@ -80,7 +81,18 @@ function Paywall({ album, onPaid }) {
 
           {error && <div className="mt-4"><Alert>{error}</Alert></div>}
 
-          {!demo ? (
+          {readOnly ? (
+            <div className="mt-5 rounded-xl border border-gold/30 bg-[#fbf4e9] p-4">
+              <p className="text-[12px] font-semibold text-[#7d6134]">Compte de démonstration</p>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-[#7d6134]/90">
+                Le paiement est désactivé ici. Sur votre compte, SasPay ouvre Wave, Orange Money ou carte
+                bancaire, et l’album s’active dès la confirmation.
+              </p>
+              <Link to="/inscription" className="btn-ink mt-3 w-full py-3">
+                Créer mon collector <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          ) : !demo ? (
             <button type="button" onClick={pay} disabled={busy} className="btn-gold mt-5 w-full py-3.5">
               {busy ? <Spinner /> : null}
               {busy ? 'Ouverture du paiement…' : `Payer ${money(album.amount)} FCFA`}
@@ -107,6 +119,8 @@ function Paywall({ album, onPaid }) {
 }
 
 export default function CollectorPage() {
+  const { user } = useAuth();
+  const isDemo = !!user?.isDemo;
   const { id } = useParams();
   const navigate = useNavigate();
   const [album, setAlbum] = useState(null);
@@ -186,7 +200,7 @@ export default function CollectorPage() {
 
       {album.status !== 'paid' ? (
         <div className="mt-6">
-          <Paywall album={album} onPaid={load} />
+          <Paywall album={album} onPaid={load} readOnly={isDemo} />
         </div>
       ) : (
         <>
@@ -223,16 +237,38 @@ export default function CollectorPage() {
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="rounded-[22px] border border-line bg-paper p-5 shadow-card">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Ajouter des photos</p>
-              <div className="mt-3">
-                <Uploader collectorId={album.id} remaining={400 - photos.length} onUploaded={load} />
+            {isDemo ? (
+              <div className="self-start rounded-[22px] border border-line bg-paper p-5 shadow-card">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Dépôt de photos</p>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-ink-soft">
+                  Sur votre collector, vous et vos invités déposez ici leurs photos par glisser-déposer
+                  (400 maximum, réduites dans le navigateur avant l’envoi).
+                </p>
+                <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+                  Le compte de démonstration est en lecture seule : les {photos.length} photos de cet album
+                  ont déjà été déposées.
+                </p>
+                <a
+                  href={publicUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-ink mt-4 h-10 w-full px-4 text-[12px]"
+                >
+                  Ouvrir l’album final <ArrowRight className="h-3.5 w-3.5" />
+                </a>
               </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-muted">
-                Chaque photo est réduite dans votre navigateur (1800 px) avant l’envoi : rapide, et toujours nette.
-              </p>
-              {error && <div className="mt-3"><Alert>{error}</Alert></div>}
-            </div>
+            ) : (
+              <div className="rounded-[22px] border border-line bg-paper p-5 shadow-card">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Ajouter des photos</p>
+                <div className="mt-3">
+                  <Uploader collectorId={album.id} remaining={400 - photos.length} onUploaded={load} />
+                </div>
+                <p className="mt-3 text-[11px] leading-relaxed text-muted">
+                  Chaque photo est réduite dans votre navigateur (1800 px) avant l’envoi : rapide, et toujours nette.
+                </p>
+                {error && <div className="mt-3"><Alert>{error}</Alert></div>}
+              </div>
+            )}
 
             <div>
               <div className="flex items-center justify-between">
@@ -258,14 +294,16 @@ export default function CollectorPage() {
                         className="h-full w-full cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-105"
                         loading="lazy"
                       />
-                      <button
-                        type="button"
-                        onClick={() => removePhoto(photo.id)}
-                        className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-ink/70 text-ivory opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
-                        aria-label="Supprimer la photo"
-                      >
-                        <Trash className="h-3.5 w-3.5" />
-                      </button>
+                      {!isDemo && (
+                        <button
+                          type="button"
+                          onClick={() => removePhoto(photo.id)}
+                          className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-ink/70 text-ivory opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+                          aria-label="Supprimer la photo"
+                        >
+                          <Trash className="h-3.5 w-3.5" />
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>

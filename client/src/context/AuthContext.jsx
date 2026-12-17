@@ -25,6 +25,12 @@ export function AuthProvider({ children }) {
     return found;
   }, []);
 
+  const loginDemo = useCallback(async () => {
+    const { user: found } = await api.demoLogin();
+    setUser(found);
+    return found;
+  }, []);
+
   const signup = useCallback(async (payload) => {
     const { user: found } = await api.signup(payload);
     setUser(found);
@@ -36,7 +42,7 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  return <AuthContext.Provider value={{ user, ready, login, signup, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, ready, login, loginDemo, signup, logout }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

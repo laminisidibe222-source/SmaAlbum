@@ -68,6 +68,9 @@ export function Nav() {
                 <Link to="/connexion" className="text-[13px] font-medium text-ink-soft hover:text-ink">
                   Se connecter
                 </Link>
+                <Link to="/demo" className="text-[13px] font-medium text-ink-soft hover:text-ink">
+                  Voir la démo
+                </Link>
                 <Link to="/inscription" className="btn-ink">
                   Créer mon collector
                 </Link>
@@ -125,9 +128,14 @@ export function Nav() {
               {user ? 'Mon espace' : 'Créer mon collector'}
             </Link>
             {!user && (
-              <Link to="/connexion" className="btn-ghost w-full">
-                Se connecter
-              </Link>
+              <>
+                <Link to="/demo" className="btn-ghost w-full">
+                  Voir la démo
+                </Link>
+                <Link to="/connexion" className="btn-ghost w-full">
+                  Se connecter
+                </Link>
+              </>
             )}
           </div>
         </div>

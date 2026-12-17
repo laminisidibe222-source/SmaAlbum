@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Logo } from './Logo';
-import { Close, Menu, Plus } from './Icons';
+import { Close, Menu, Plus, Shield } from './Icons';
 import { useAuth } from '../context/AuthContext';
 
 const navItems = [
@@ -26,6 +26,20 @@ export function AppShell({ children, wide = false }) {
 
   return (
     <div className="min-h-dvh bg-[#f6f2ea]">
+      {user?.isDemo && (
+        <div className="bg-ink px-5 py-2.5 text-center text-[11.5px] leading-relaxed text-ivory/80 sm:px-8">
+          <span className="inline-flex items-center gap-1.5 font-medium text-ivory">
+            <Shield className="h-3.5 w-3.5 text-gold" /> Compte de démonstration — lecture seule
+          </span>
+          {' · '}
+          <Link
+            to="/inscription"
+            className="whitespace-nowrap font-semibold text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:decoration-gold"
+          >
+            Créer mon propre collector
+          </Link>
+        </div>
+      )}
       <header className="sticky top-0 z-30 border-b border-line/80 bg-ivory/95 backdrop-blur-md">
         <div className={`mx-auto flex h-[66px] items-center justify-between px-5 sm:px-8 ${wide ? 'max-w-[1240px]' : 'max-w-[1120px]'}`}>
           <div className="flex items-center gap-2.5">
