@@ -157,3 +157,14 @@
     @apply font-medium text-ink underline decoration-gold/50 decoration-1 underline-offset-4 hover:decoration-gold;
   }
 }
+
+/* iOS Safari zooms the page when a focused input, select or textarea computes
+   under 16px (the "screen jumps while typing" effect). Forcing 16px on touch
+   and small screens keeps the viewport still — desktop keeps its smaller type. */
+@media (pointer: coarse), (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
