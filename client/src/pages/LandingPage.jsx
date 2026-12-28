@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
+import { Logo } from '../components/Logo';
 import { Photo } from '../components/Photo';
 import { Tilt3D } from '../components/Tilt3D';
 import { WhatsAppGlyph } from '../components/WhatsAppButton';
 import { whatsappUrl, hasDirectWhatsApp } from '../lib/contact';
-import { ArrowRight, Calendar, Check, Heart, Link as LinkIcon, Lock, Photo as PhotoIcon, Shield, Upload, Users } from '../components/Icons';
+import { ArrowRight, Calendar, Check, Heart, Link as LinkIcon, Lock, Photo as PhotoIcon, Shield, Sparkle, Upload, Users } from '../components/Icons';
 
 const marquee = [
   'Un lien pour tous les invités',
@@ -17,99 +16,123 @@ const marquee = [
   'Sans application',
 ];
 
+const heroShots = [
+  { src: '/images/ceremony.jpg', alt: 'Cérémonie civile' },
+  { src: '/images/table.jpg', alt: 'Décor de table' },
+  { src: '/images/bridesmaids.jpg', alt: 'Les demoiselles d’honneur' },
+  { src: '/images/couple.jpg', alt: 'Les mariés' },
+  { src: '/images/guests.jpg', alt: 'Les invités' },
+  { src: '/images/hero.jpg', alt: 'Entrée des mariés' },
+  { src: '/images/rings.jpg', alt: 'Les alliances' },
+  { src: '/images/auth.jpg', alt: 'Bouquet de la mariée' },
+];
+
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute -right-40 top-24 h-[380px] w-[380px] rounded-full bg-champagne/70 blur-[90px]" />
-      <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
-        <div className="animate-fade-up">
-          <p className="pill border-gold/25 bg-[#fbf4e9] text-[#84683b]">
-            <Heart className="h-3.5 w-3.5" /> Le collector photo des mariages
-          </p>
+    <section className="relative overflow-hidden bg-[#252524] px-3 pb-10 pt-6 sm:px-6 sm:pb-16 sm:pt-8 lg:px-10 lg:pb-20 lg:pt-10">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#3c3c3a_0%,#232322_55%,#161615_100%)]" />
+      <div className="pointer-events-none absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-champagne/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-[380px] w-[380px] rounded-full bg-gold/15 blur-[120px]" />
 
-          <h1 className="display mt-6 text-[42px] leading-[0.98] tracking-[-0.03em] sm:text-[60px] lg:text-[66px]">
-            Toutes les photos
-            <br />
-            de votre mariage,
-            <br />
-            <em className="italic text-gold">réunies.</em>
-          </h1>
+      <div className="sc-hero-card relative mx-auto max-w-[1220px] overflow-hidden rounded-[26px] sm:rounded-[34px]">
+        <header className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7">
+          <Logo />
 
-          <p className="mt-6 max-w-[430px] text-[14.5px] leading-relaxed text-ink-soft">
-            Au lieu de courir après chaque invité, vous ouvrez un collector : un lien, un mot de passe, et
-            chaque photo prise pendant la journée arrive au même endroit. Payez une fois, l’album existe.
-          </p>
+          <nav className="hidden items-center gap-7 lg:flex">
+            {[
+              { href: '#collector', label: 'Le collector' },
+              { href: '#comment', label: 'Comment ça marche' },
+              { href: '#tarif', label: 'Le tarif' },
+              { href: '#faq', label: 'Questions' },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="text-[12.5px] font-medium text-ink/75 transition-colors hover:text-ink"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link to="/inscription" className="btn-ink px-8 py-4 text-[13.5px]">
-              Créer mon collector <ArrowRight className="h-4 w-4" />
+          <div className="flex items-center gap-2">
+            <Link
+              to="/connexion"
+              aria-label="Se connecter"
+              className="grid h-9 w-9 place-items-center rounded-full bg-ink/[0.06] text-ink transition-colors hover:bg-ink/[0.12]"
+            >
+              <Users className="h-[15px] w-[15px]" />
             </Link>
-            <a href="#comment" className="text-[12.5px] font-medium text-ink-soft underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:text-ink hover:decoration-gold">
-              Voir comment ça marche
-            </a>
-            <Link to="/demo" className="text-[12.5px] font-semibold text-terra underline decoration-terra/30 decoration-1 underline-offset-[6px] transition-colors hover:decoration-terra">
+            <Link
+              to="/demo"
+              aria-label="Voir un collector terminé"
+              className="grid h-9 w-9 place-items-center rounded-full bg-ink/[0.06] text-ink transition-colors hover:bg-ink/[0.12]"
+            >
+              <Sparkle className="h-[15px] w-[15px]" />
+            </Link>
+          </div>
+        </header>
+
+        <div className="relative px-5 pt-10 text-center sm:px-8 sm:pt-14 lg:pt-16">
+          <h1 className="sc-hero-title mx-auto max-w-[19ch] text-[32px] font-medium leading-[1.03] tracking-[-0.035em] sm:text-[46px] lg:text-[62px]">
+            Un endroit pour réunir vos plus beaux souvenirs.
+          </h1>
+        </div>
+
+        <div className="relative mt-10 sm:mt-12 lg:mt-14">
+          <span className="sc-handle sc-handle--blue">@awa &amp; lamine</span>
+          <span className="sc-handle sc-handle--green">@247 photos</span>
+
+          <div className="fan pb-6 pt-6">
+            {heroShots.map((shot) => (
+              <figure
+                className="fan-card"
+                key={shot.src}
+                role="img"
+                aria-label={shot.alt}
+                style={{ backgroundImage: `url(${shot.src})` }}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[560px] px-5 pb-10 pt-4 text-center sm:pb-14">
+          <p className="mx-auto max-w-[430px] text-[13px] leading-relaxed text-ink/60">
+            Chaque invité dépose ses photos dans un même album privé. Les mariés les retrouvent en pleine
+            résolution, sans application à installer.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:flex-nowrap">
+            <Link to="/inscription" className="btn-ink h-11 px-6 text-[12.5px]">
+              Créer mon collector — 5 000 FCFA
+            </Link>
+            <Link
+              to="/demo"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-ink/[0.06] px-6 text-[12.5px] font-semibold text-ink transition-colors hover:bg-ink/[0.12]"
+            >
               Voir un collector terminé
             </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[11px] text-muted">
+          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-ink/45">
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-gold" /> 5 000 FCFA · une seule fois
+              <Check className="h-3 w-3 text-gold" /> Une seule fois 5 000 FCFA
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-gold" /> Sans application à installer
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-gold" /> Privé
+              <Lock className="h-3 w-3 text-gold" /> Privé par défaut
             </span>
             {hasDirectWhatsApp && (
               <a
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium text-[#1f7a4d] underline decoration-[#1f7a4d]/30 underline-offset-4 transition-colors hover:decoration-[#1f7a4d]"
+                className="inline-flex items-center gap-1.5 underline decoration-ink/20 underline-offset-4 hover:text-ink"
               >
-                <WhatsAppGlyph className="h-3.5 w-3.5" /> Poser une question
+                <WhatsAppGlyph className="h-3 w-3" /> Poser une question
               </a>
             )}
-          </div>
+          </p>
         </div>
-
-        <Tilt3D className="relative animate-fade-up [animation-delay:120ms]" max={12}>
-          <div className="relative rounded-[26px] border border-line/80 bg-paper p-2 shadow-lift">
-            <Photo
-              src="/images/hero.jpg"
-              alt="Mariés sénégalais dans une cour fleurie, lumière de fin de journée"
-              className="h-[340px] rounded-[20px] sm:h-[430px] lg:h-[480px]"
-              imgClassName="transition-transform duration-[1400ms] hover:scale-[1.03]"
-              priority
-            />
-          </div>
-
-          <span className="absolute left-3 top-3 z-10 depth-2">
-            <span className="float-soft inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1.5 text-[10.5px] font-medium text-ink-soft shadow-card backdrop-blur">
-              <span className="text-gold">●</span> 247 photos déposées ce jour-là
-            </span>
-          </span>
-
-          <div className="absolute -bottom-5 -right-1 z-10 depth-3 sm:-right-4">
-            <div className="float-soft w-[196px] rounded-[16px] border border-line bg-paper p-3 shadow-lift">
-              <div className="flex items-center justify-between">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Collector</p>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#eef3ec] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-[#4c6b4f]">
-                  <Lock className="h-2.5 w-2.5" /> privé
-                </span>
-              </div>
-              <p className="display mt-2 text-[17px] leading-tight">Awa & Lamine</p>
-              <p className="mt-0.5 text-[11px] text-muted">20 décembre · Dakar</p>
-              <div className="mt-3 grid grid-cols-3 gap-1.5">
-                {['/images/table.jpg', '/images/guests.jpg', '/images/auth.jpg'].map((src) => (
-                  <Photo key={src} src={src} className="h-11 rounded-md" />
-                ))}
-              </div>
-            </div>
-          </div>
-        </Tilt3D>
       </div>
     </section>
   );
@@ -605,25 +628,19 @@ function FinalCta() {
 }
 
 export default function LandingPage() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
   return (
-    <div className={mounted ? 'opacity-100 transition-opacity duration-300' : 'opacity-0'}>
-      <Nav />
-      <main>
-        <Hero />
-        <Marquee />
-        <Overview />
-        <Gallery />
-        <CollectorSection />
-        <Steps />
-        <Guarantees />
-        <Pricing />
-        <Faq />
-        <FinalCta />
-      </main>
+    <main>
+      <Hero />
+      <Marquee />
+      <Overview />
+      <Gallery />
+      <CollectorSection />
+      <Steps />
+      <Guarantees />
+      <Pricing />
+      <Faq />
+      <FinalCta />
       <Footer />
-    </div>
+    </main>
   );
 }
