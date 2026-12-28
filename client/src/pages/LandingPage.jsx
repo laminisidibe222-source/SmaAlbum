@@ -74,7 +74,7 @@ function Hero() {
         </header>
 
         <div className="relative px-5 pt-10 text-center sm:px-8 sm:pt-14 lg:pt-16">
-          <h1 className="sc-hero-title mx-auto max-w-[19ch] text-[32px] font-medium leading-[1.03] tracking-[-0.035em] sm:text-[46px] lg:text-[62px]">
+          <h1 className="sc-hero-title mx-auto max-w-[22ch] text-[32px] font-medium leading-[1.04] tracking-[-0.035em] sm:text-[46px] lg:text-[62px]">
             Un endroit pour réunir vos plus beaux souvenirs.
           </h1>
         </div>
