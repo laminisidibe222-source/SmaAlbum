@@ -32,7 +32,7 @@ export function Photo({
       {grain && <span aria-hidden="true" className="grain pointer-events-none absolute inset-0" />}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_rgba(32,27,22,0.32)]"
+        className="pointer-events-none absolute inset-0 shadow-[inset_0_0_20px_rgba(32,27,22,0.1)]"
       />
       {overlay && (
         <span

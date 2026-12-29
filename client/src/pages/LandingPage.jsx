@@ -16,34 +16,31 @@ const marquee = [
   'Sans application',
 ];
 
-const heroFaces = ['/images/couple.jpg', '/images/bridesmaids.jpg', '/images/guests.jpg'];
-
-// Pinterest-style waterfall grid: array of image entries with width/height ratios
-const mosaicImages = [
-  { src: '/images/ceremony.jpg', alt: 'Cérémonie civile', w: 3, h: 2 },
-  { src: '/images/guests.jpg', alt: 'Les invités', w: 3, h: 4 },
-  { src: '/images/couple.jpg', alt: 'Les mariés', w: 3, h: 2 },
-  { src: '/images/table.jpg', alt: 'Décor de table', w: 4, h: 3 },
-  { src: '/images/bridesmaids.jpg', alt: 'Les demoiselles d’honneur', w: 2, h: 3 },
-  { src: '/images/hero.jpg', alt: 'Entrée des mariés', w: 3, h: 2 },
-  { src: '/images/rings.jpg', alt: 'Les alliances', w: 4, h: 3 },
+// Éventail de cartes photo : le geste central du pin (cartes inclinées,
+// qui se chevauchent, la plus haute au centre).
+const fanCards = [
+  { src: '/images/ceremony.jpg', alt: 'Cérémonie civile', r: '-11deg', y: '30px', sm: true },
+  { src: '/images/guests.jpg', alt: 'Les invités', r: '7deg', y: '14px', sm: true },
+  { src: '/images/couple.jpg', alt: 'Les mariés', r: '-5deg', y: '-4px', sm: false },
+  { src: '/images/bridesmaids.jpg', alt: 'Les demoiselles d’honneur', r: '3deg', y: '-12px', sm: false },
+  { src: '/images/table.jpg', alt: 'Décor de table', r: '-4deg', y: '-2px', sm: false },
+  { src: '/images/rings.jpg', alt: 'Les alliances', r: '8deg', y: '16px', sm: true },
+  { src: '/images/hero.jpg', alt: 'Entrée des mariés', r: '12deg', y: '32px', sm: true },
 ];
 
 const panel =
-  'relative overflow-hidden rounded-[26px] bg-paper shadow-[0_50px_120px_-50px_rgba(0,0,0,0.85)] sm:rounded-[34px]';
+  'sc-hero-card relative overflow-hidden rounded-[26px] sm:rounded-[34px]';
 
 function Hero() {
   return (
     <section className="sc-hero-card relative overflow-hidden rounded-[26px] sm:rounded-[34px]">
-      <div className="pointer-events-none absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-champagne/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-[380px] w-[380px] rounded-full bg-gold/15 blur-[120px]" />
       <div className="relative">
-        <header className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7">
+        <header className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-6">
           <Logo />
 
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-6 lg:flex">
             {[
-              { href: '#collector', label: 'Le collector' },
+              { href: '#apercu', label: 'Le collector' },
               { href: '#comment', label: 'Comment ça marche' },
               { href: '#tarif', label: 'Le tarif' },
               { href: '#faq', label: 'Questions' },
@@ -51,7 +48,7 @@ function Hero() {
               <a
                 key={l.href}
                 href={l.href}
-                className="text-[12.5px] font-medium text-ink/75 transition-colors hover:text-ink"
+                className="text-[12px] font-medium text-ink/65 transition-colors hover:text-ink"
               >
                 {l.label}
               </a>
@@ -62,92 +59,67 @@ function Hero() {
             <Link
               to="/demo"
               aria-label="Voir un collector terminé"
-              className="grid h-10 w-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/[0.06]"
+              className="grid h-9 w-9 place-items-center rounded-full text-ink/70 transition-colors hover:bg-ink/[0.06] hover:text-ink"
             >
-              <Sparkle className="h-[17px] w-[17px]" />
+              <Sparkle className="h-[16px] w-[16px]" />
             </Link>
             <Link
               to="/connexion"
-              className="inline-flex h-10 items-center rounded-full border border-ink/70 px-5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-ink hover:text-ivory sm:px-6"
+              className="inline-flex h-9 items-center rounded-full bg-ink/[0.05] px-4 text-[12px] font-semibold text-ink transition-colors hover:bg-ink hover:text-ivory"
             >
               Se connecter
             </Link>
           </div>
         </header>
 
-        <div className="relative px-5 pt-10 text-center sm:px-8 sm:pt-14 lg:pt-16">
-          <a href="#galerie" className="hero-badge" aria-label="Découvrir les collections en images">
-            <svg viewBox="0 0 120 120" aria-hidden="true" className="hero-badge-ring">
-              <defs>
-                <path id="hero-badge-path" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
-              </defs>
-              <text className="hero-badge-text">
-                <textPath href="#hero-badge-path" startOffset="0">
-                  Découvrez nos collectors ·
-                </textPath>
-              </text>
-            </svg>
-            <span className="hero-badge-play">
-              <svg viewBox="0 0 24 24" className="h-3 w-3" aria-hidden="true">
-                <path d="M9 6.5 18 12l-9 5.5z" fill="currentColor" />
-              </svg>
-            </span>
-          </a>
-
-          <div className="hero-faces" aria-hidden="true">
-            {heroFaces.map((src) => (
-              <span key={src} className="hero-face" style={{ backgroundImage: `url(${src})` }} />
-            ))}
-            <span className="hero-face hero-face--more">
-              <Plus className="h-3.5 w-3.5" />
-            </span>
-          </div>
-
-          <h1 className="sc-hero-title mx-auto max-w-[22ch] text-[32px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[46px] lg:text-[62px]">
+        <div className="relative px-5 pt-12 text-center sm:px-8 sm:pt-16 lg:pt-20">
+          <h1 className="sc-hero-title mx-auto max-w-[17ch] text-[34px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[52px] lg:text-[74px]">
             Un endroit pour réunir vos plus beaux souvenirs.
           </h1>
         </div>
 
+        {/* L’éventail de photos + les deux pastilles flottantes */}
         <div className="relative mt-10 sm:mt-12 lg:mt-14">
-          <div className="pinterest-grid" role="grid" aria-label="Galerie de photos du collector">
-            {mosaicImages.map((img, i) => (
-              <div
-                key={i}
-                className="pinterest-tile"
-                style={{ width: `${img.w * 100}px`, aspectRatio: `${img.w / img.h}` }}
+          <span className="absolute left-[4%] top-1 z-30 -rotate-[7deg] rounded-full bg-[#1f6feb] px-3 py-1.5 text-[10.5px] font-semibold text-white shadow-[0_12px_24px_-14px_rgba(31,111,235,0.9)] sm:left-[17%] sm:text-[11.5px]">
+            +500 collectors
+          </span>
+          <span className="absolute right-[4%] top-6 z-30 rotate-[6deg] rounded-full bg-[#a9e8c6] px-3 py-1.5 text-[10.5px] font-semibold text-[#0d3a24] shadow-[0_12px_24px_-14px_rgba(15,58,36,0.7)] sm:right-[17%] sm:text-[11.5px]">
+            4,8/5 · 120 mariages
+          </span>
+
+          <div className="fan-row" aria-label="Photos de mariage collectées par SmaAlbum">
+            {fanCards.map((card, i) => (
+              <figure
+                key={card.src}
+                className={`fan-card${card.sm ? ' fan-card--sm' : ''}`}
+                style={{ '--r': card.r, '--y': card.y, zIndex: 10 - Math.abs(i - 3) }}
               >
                 <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
+                  src={card.src}
+                  alt={card.alt}
+                  loading={i === 3 ? 'eager' : 'lazy'}
+                  className="h-full w-full object-cover"
                 />
-              </div>
+              </figure>
             ))}
-          </div>
-          <div className="flex justify-center px-5 lg:hidden">
-            <a href="#galerie" className="mosaic-cta mosaic-cta--solo">
-              Explorer les collections
-              <ArrowRight className="h-3.5 w-3.5 -rotate-45" />
-            </a>
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[560px] px-5 pb-6 pt-6 text-center sm:pb-8">
+        <div className="relative z-10 mx-auto max-w-[560px] px-5 pb-8 pt-8 text-center sm:pb-10 sm:pt-10">
           <p className="mx-auto max-w-[430px] text-[13px] leading-relaxed text-ink/60">
             Chaque invité dépose ses photos dans un même album privé. Les mariés les retrouvent en pleine
             résolution, sans application à installer.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:flex-nowrap">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
             <Link to="/inscription" className="btn-ink h-11 px-6 text-[12.5px]">
-              Créer mon collector — 5 000 FCFA
+              Créer mon collector <Plus className="h-3.5 w-3.5" />
             </Link>
             <Link
               to="/demo"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-ink/[0.06] px-6 text-[12.5px] font-semibold text-ink transition-colors hover:bg-ink/[0.12]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[12.5px] font-semibold text-ink/70 transition-colors hover:bg-ink/[0.06] hover:text-ink"
             >
-              Voir un collector terminé
+              Voir un collector terminé <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -169,34 +141,6 @@ function Hero() {
               </a>
             )}
           </p>
-        </div>
-
-        <div className="hero-quote relative">
-          <div>
-            <span aria-hidden="true" className="display block text-[54px] leading-[0.6] text-ink/15">
-              &ldquo;
-            </span>
-            <blockquote className="mt-4 max-w-[420px] text-[13.5px] leading-relaxed text-ink/70">
-              « Chaque invité a photographié un moment que nous avions raté. Le lendemain matin, tout était
-              déjà dans l’album. »
-            </blockquote>
-            <p className="display mt-5 text-[24px] italic text-gold">Awa &amp; Lamine</p>
-          </div>
-
-          <a href="#comment" className="group flex items-start justify-between gap-6">
-            <div>
-              <div className="flex items-baseline gap-3">
-                <span className="display text-[46px] leading-none">01</span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-                  La journée
-                </span>
-              </div>
-              <p className="display mt-3 max-w-[330px] text-[24px] leading-[1.15] sm:text-[28px]">
-                Tout se joue en un seul lien, partagé le jour J.
-              </p>
-            </div>
-            <ArrowRight className="mt-2 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
-          </a>
         </div>
       </div>
     </section>
@@ -692,9 +636,9 @@ function FinalCta() {
 
 export default function LandingPage() {
   return (
-    <main className="relative min-h-screen bg-[#4a4a48] pb-10 sm:pb-14">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#5a5a57_0%,#3f3f3d_55%,#2b2b29_100%)]" />
-      <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-3 px-3 pt-6 sm:gap-5 sm:px-6 sm:pt-8 lg:px-10 lg:pt-10">
+    <main className="relative min-h-screen bg-[#efefec] pb-10 sm:pb-14">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,#ffffff_0%,#f2f2ef_45%,#e7e7e3_100%)]" />
+      <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-3 px-3 pt-4 sm:gap-5 sm:px-6 sm:pt-6 lg:px-10 lg:pt-8">
         <Hero />
         <Marquee />
         <Overview />

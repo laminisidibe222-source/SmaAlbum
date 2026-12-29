@@ -11,5 +11,11 @@ _*.py
 _*.cjs
 *.log
 
+# captures de vérification locales (script CDP .shot.mjs)
+.*.png
+.*.jpg
+.shot.mjs
+.claude
+
 .vercel
 .env*
