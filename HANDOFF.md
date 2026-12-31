@@ -61,3 +61,28 @@ cd client && npx vite build   # build
 Captures de contrôle : Chrome headless
 `--headless=new --window-size=1440,7200 --virtual-time-budget=9000 --screenshot=...`
 (les images `loading="lazy"` demandent ~15 s avant d'être toutes décodées).
+
+---
+
+## Session 2 — espace connecté (commit `547f3e3`)
+
+Même langage Travello (police, palette, carte flottante) appliqué derrière le paiement :
+
+| Fichier | Ce qui a changé |
+| --- | --- |
+| `components/AppShell.jsx` | bandeau démo, en-tête flottant : logo + **pilule de navigation à deux lignes** (libellé / accroche, où l'on est) + CTA orange \(+\) utilisateur + Quitter, tiroir `max-[900px]` |
+| `components/ui.jsx` | `Card`, `Btn`, `Field`, `Notice`, `Pill`, `Stat` réécrits : livre `#faf8ed`, contour filet, ombre douce, `display` sans-serif |
+| `pages/DashboardPage.jsx` | « Bonjour Awa. », 3 stats, cartes collector en grille Travello, carte « Créer le vôtre » en pointillés |
+| `components/DemoTour.jsx` | panneau encre, 4 étapes numérotées + le fait, liens par étape |
+| `pages/CollectorPage.jsx` | fil d'Ariane, bandeau lien/jauge, dépôt à gauche, mosaïque à droite |
+| `pages/NewCollectorPage.jsx` | carte 3 étapes + état démo, modale de confirmation redessinée |
+| `components/Photo.jsx` | placeholder dégradé + icône au lieu d'un bloc sombre |
+
+Détails à retenir :
+
+- `.display` ne fixe plus `color` (sinon les titres disparaissaient sur le panneau encre).
+- Le CTA du hero du tableau de bord est masqué à partir de 900 px : l'en-tête a déjà « Créer le mien ».
+- Sur mobile, la pilule de navigation est remplacée par le tiroir (`.app-burger`).
+- `client/src/lib/api.js` : la ligne `include: 'same-origin'` est un reste inoffensif (l'option valable est `credentials`).
+
+Vérifié au navigateur (1440 et 390 px) : `/`, `/connexion`, `/tableau-de-bord`, `/collecteur/:id` (payé et en attente), `/nouveau` en démo, tiroir mobile.
