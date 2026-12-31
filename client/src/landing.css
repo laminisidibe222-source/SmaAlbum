@@ -5,19 +5,20 @@
 .lp-stage {
   position: relative;
   min-height: 100dvh;
-  padding: clamp(10px, 2.4vw, 42px);
-  background: #e1ebea;
+  padding: 0;
+  background: #faf8ed;
   color: #2d3134;
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 }
 
 .lp-sheet {
   position: relative;
-  max-width: 1260px;
-  margin: 0 auto;
+  width: 100%; /* plein cadre : la page occupe tout l'écran */
+  max-width: none;
+  margin: 0;
   background: #faf8ed;
-  border-radius: clamp(14px, 1.6vw, 20px);
-  box-shadow: 0 40px 80px -30px rgba(45, 49, 52, 0.35);
+  border-radius: 0;
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -541,15 +542,15 @@
 .lp-auth {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: calc(100dvh - 2 * clamp(10px, 2.4vw, 42px));
+  min-height: 100dvh;
 }
 
 .lp-auth-photo {
   position: relative;
   display: none;
   overflow: hidden;
-  margin: clamp(10px, 1.1vw, 16px);
-  border-radius: clamp(16px, 1.6vw, 22px);
+  margin: 0; /* plein cadre */
+  border-radius: 0;
 }
 
 .lp-auth-main {
