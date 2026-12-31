@@ -86,3 +86,11 @@ Détails à retenir :
 - `client/src/lib/api.js` : la ligne `include: 'same-origin'` est un reste inoffensif (l'option valable est `credentials`).
 
 Vérifié au navigateur (1440 et 390 px) : `/`, `/connexion`, `/tableau-de-bord`, `/collecteur/:id` (payé et en attente), `/nouveau` en démo, tiroir mobile.
+
+### Reprise rapide (état au 31/12)
+
+- `git log` : dernier commit `7723a90` — « plein cadre » : la page remplit tout l'écran.
+- `client/src/landing.css` : `.lp-stage { padding: 0 }`, `.lp-sheet { width:100%; max-width:none; margin:0; border-radius:0; box-shadow:none }`, `.lp-auth { min-height:100dvh }`, `.lp-auth-photo { margin:0; border-radius:0 }`.
+- Landing, `/connexion`, `/inscription`, album public et espace connecté partagent ces trois classes : une modif ici s'applique à tout.
+- Serveur Vite de dev : `cd client && npm run dev` (5173 en pratique), API `node server/index.js` (5000).
+- Captures : `.shot.mjs <url> <fichier.png> [largeur] [hauteur]` (délai 11 s), à supprimer avant remise.
