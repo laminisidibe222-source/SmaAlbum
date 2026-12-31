@@ -67,7 +67,7 @@ export default function NewCollectorPage() {
               ))}
             </ol>
 
-            <p className="mt-5 rounded-xl border border-gold/30 bg-[#fbf4e9] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#7d6134]">
+            <p className="mt-5 rounded-xl border border-[#ffd279] bg-[#fff6e2] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#8a6234]">
               Compte de démonstration : la création est désactivée ici.
             </p>
 

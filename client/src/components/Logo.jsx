@@ -19,7 +19,7 @@ export function Logo({ tone = 'ink', compact = false, to = '/' }) {
         <circle cx="38.5" cy="32" r="10.5" fill="none" stroke={cream ? '#FAF8ED' : '#FAF7F1'} strokeWidth="4.6" />
       </svg>
       {!compact && (
-        <span className="display text-[21px] leading-none tracking-[0.005em]" style={{ color: ink }}>
+        <span className="wordmark text-[21px] leading-none tracking-[0.005em]" style={{ color: ink }}>
           Sma<em className="not-italic" style={{ fontStyle: 'italic', color: gold }}>Album</em>
         </span>
       )}

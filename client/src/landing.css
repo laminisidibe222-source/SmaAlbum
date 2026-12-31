@@ -719,3 +719,100 @@
   .lp-footer-bottom { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 
+
+/* ============================================================
+   Espace connecté (tableau de bord, collector, nouveaux albums)
+   Même feuille « papier » que la landing, en-tête compact.
+   ============================================================ */
+.app-sheet { display: flex; flex-direction: column; min-height: 100dvh; }
+
+.app-demo-banner {
+  padding: 9px clamp(18px, 3.2vw, 46px);
+  background: #2d3134;
+  font-size: 0.72rem;
+  color: rgba(250, 248, 237, 0.7);
+  text-align: center;
+}
+
+.app-header { padding-top: clamp(14px, 1.6vw, 22px); padding-bottom: clamp(14px, 1.6vw, 22px); }
+
+.app-burger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e9e5d8;
+  background: #fff;
+  color: #2d3134;
+}
+@media (min-width: 768px) { .app-burger { display: none; } }
+
+.lp-nav-cell.is-active .lp-nav-label { color: #f66f4d; }
+.lp-nav-cell.is-active .lp-nav-meta { color: #2d3134; }
+
+.app-user { display: none; align-items: center; gap: 9px; }
+@media (min-width: 1024px) { .app-user { display: flex; } }
+.app-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #2d3134;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffd279;
+}
+.app-user-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2d3134;
+}
+.app-cta, .app-signout { display: none; }
+@media (min-width: 900px) { .app-cta { display: inline-flex; } }
+@media (min-width: 1024px) { .app-signout { display: inline-flex; } }
+
+.app-body {
+  flex: 1 1 auto;
+  padding: 0 clamp(18px, 3.2vw, 46px) clamp(46px, 5vw, 76px);
+}
+.app-body--wide { padding-left: clamp(14px, 2.4vw, 34px); padding-right: clamp(14px, 2.4vw, 34px); }
+
+/* Blocs applicatifs : cartes papier, sans ombre lourde */
+.app-card {
+  border: 1px solid #e9e5d8;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 26px 50px -34px rgba(45, 49, 52, 0.35);
+}
+.app-card-soft {
+  border: 1px solid #e9e5d8;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.62);
+}
+.app-kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9aa4a9;
+}
+.app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: #fdefe6;
+  padding: 4px 11px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e85c39;
+}
+.app-chip-ok { background: #eef3ec; color: #4c6b4f; }

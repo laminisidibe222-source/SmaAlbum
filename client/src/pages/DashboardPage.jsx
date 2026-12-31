@@ -34,7 +34,7 @@ function AlbumCard({ album }) {
         )}
         <span
           className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${
-            active ? 'bg-[#eef3ec] text-[#4c6b4f]' : 'bg-[#fbf1e6] text-[#8a6234]'
+            active ? 'bg-[#eef3ec] text-[#4c6b4f]' : 'bg-[#fff3d6] text-[#8a6234]'
           }`}
         >
           {active ? <Check className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
@@ -98,15 +98,13 @@ export default function DashboardPage() {
                 : 'Votre premier collector commence ici.'}
           </p>
         </div>
-        {user?.isDemo ? (
-          <Link to="/inscription" className="btn-ink self-start sm:self-auto">
-            <Plus className="h-4 w-4" /> Créer mon collector
-          </Link>
-        ) : (
-          <Link to="/nouveau" className="btn-ink self-start sm:self-auto">
-            <Plus className="h-4 w-4" /> Nouveau mariage
-          </Link>
-        )}
+        {/* Le bouton de l’en-tête prend le relais sur grand écran. */}
+        <Link
+          to={user?.isDemo ? '/inscription' : '/nouveau'}
+          className="btn-ink self-start min-[900px]:hidden"
+        >
+          <Plus className="h-4 w-4" /> {user?.isDemo ? 'Créer mon collector' : 'Nouveau mariage'}
+        </Link>
       </div>
 
       {user?.isDemo && <DemoTour done={albums?.find((a) => a.status === 'paid')} />}
@@ -160,7 +158,7 @@ export default function DashboardPage() {
         <div className="mt-10 overflow-hidden rounded-[26px] border border-line bg-paper shadow-card">
           <div className="grid gap-0 md:grid-cols-[1fr_0.9fr]">
             <div className="p-7 sm:p-9">
-              <p className="pill border-gold/25 bg-[#fbf4e9] text-[#84683b]">
+              <p className="pill border-gold/25 bg-[#fff6e2] text-[#8a6234]">
                 <Upload className="h-3.5 w-3.5" /> Prêt en 5 minutes
               </p>
               <h2 className="display mt-4 text-[26px] leading-tight">Créez le collector de votre mariage.</h2>

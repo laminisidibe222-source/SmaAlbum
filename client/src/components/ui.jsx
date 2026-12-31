@@ -16,7 +16,7 @@ export function Alert({ tone = 'error', children }) {
   const tones = {
     error: 'border-[#e8c9c0] bg-[#fbeeea] text-[#8c3527]',
     info: 'border-line bg-blush/60 text-ink-soft',
-    gold: 'border-gold/30 bg-[#fbf4e9] text-[#7d6134]',
+    gold: 'border-[#ffd279] bg-[#fff6e2] text-[#8a6234]',
   };
   return <div className={`rounded-xl border px-3.5 py-2.5 text-[12.5px] leading-relaxed ${tones[tone]}`}>{children}</div>;
 }

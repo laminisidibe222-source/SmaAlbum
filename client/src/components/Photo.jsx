@@ -15,7 +15,7 @@ export function Photo({
   children,
 }) {
   return (
-    <div className={`relative isolate overflow-hidden bg-champagne ${className}`}>
+    <div className={`relative isolate overflow-hidden bg-[#e9e5d8] ${className}`}>
       <img
         src={src}
         alt={alt}
@@ -32,12 +32,12 @@ export function Photo({
       {grain && <span aria-hidden="true" className="grain pointer-events-none absolute inset-0" />}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 shadow-[inset_0_0_20px_rgba(32,27,22,0.1)]"
+        className="pointer-events-none absolute inset-0 shadow-[inset_0_0_20px_rgba(45,49,52,0.1)]"
       />
       {overlay && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#201b16]/72 via-[#201b16]/10 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2d3134]/75 via-[#2d3134]/10 to-transparent"
         />
       )}
       {children}

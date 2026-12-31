@@ -5,21 +5,25 @@
    ============================================================ */
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Fraunces', 'Times New Roman', Georgia, serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-wordmark: 'Fraunces', 'Times New Roman', Georgia, serif;
 
-  --color-ivory: #faf7f1;
+  /* Palette « Travello » (pin de référence) — voir landing.css */
+  --color-ivory: #faf8ed;
   --color-paper: #ffffff;
-  --color-ink: #14130f;
-  --color-ink-soft: #4a4139;
-  --color-muted: #6f655a;
-  --color-line: #e7dfd3;
-  --color-champagne: #f1e4d8;
-  --color-gold: #b08d57;
-  --color-gold-soft: #c6a76b;
-  --color-blush: #f7ece4;
+  --color-ink: #2d3134;
+  --color-ink-soft: #4b5459;
+  --color-muted: #767f85;
+  --color-line: #e9e5d8;
+  --color-champagne: #ffd279;
+  --color-gold: #f66f4d;
+  --color-gold-soft: #e85c39;
+  --color-blush: #fdefe6;
+  --color-stage: #e1ebea;
+  --color-sky: #3d42df;
 
-  --shadow-card: 0 24px 60px -44px rgba(32, 27, 22, 0.55);
-  --shadow-lift: 0 34px 80px -60px rgba(32, 27, 22, 0.8);
+  --shadow-card: 0 26px 50px -26px rgba(45, 49, 52, 0.22);
+  --shadow-lift: 0 34px 80px -60px rgba(45, 49, 52, 0.55);
 
   --animate-marquee: marquee 44s linear infinite;
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -53,8 +57,8 @@
     font-family: var(--font-sans);
   }
   ::selection {
-    background: #eadfce;
-    color: #14130f;
+    background: rgba(255, 210, 121, 0.75);
+    color: #2d3134;
   }
   input,
   select,
@@ -76,22 +80,29 @@
 
   .display {
     font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.032em;
+  }
+
+  /* Le logotype reste en Fraunces, comme sur la landing. */
+  .wordmark {
+    font-family: var(--font-wordmark);
     font-weight: 400;
     letter-spacing: -0.02em;
   }
 
   .eyebrow {
-    @apply text-[10px] font-semibold uppercase tracking-[0.26em] text-gold;
+    @apply text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold;
   }
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-ink {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-ink text-ivory hover:bg-[#2c2a24];
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-ink text-ivory hover:bg-[#f66f4d];
   }
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-[#8f6f3f] text-white hover:bg-[#7b5c31];
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-[#f66f4d] text-white hover:bg-[#e85c39];
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 border border-line bg-paper/70 text-ink hover:border-ink/25 hover:bg-paper;

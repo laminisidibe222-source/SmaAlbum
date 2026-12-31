@@ -82,9 +82,9 @@ function Paywall({ album, onPaid, readOnly = false }) {
           {error && <div className="mt-4"><Alert>{error}</Alert></div>}
 
           {readOnly ? (
-            <div className="mt-5 rounded-xl border border-gold/30 bg-[#fbf4e9] p-4">
-              <p className="text-[12px] font-semibold text-[#7d6134]">Compte de démonstration</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-[#7d6134]/90">
+            <div className="mt-5 rounded-xl border border-[#ffd279] bg-[#fff6e2] p-4">
+              <p className="text-[12px] font-semibold text-[#8a6234]">Compte de démonstration</p>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-[#8a6234]/90">
                 Le paiement est désactivé ici. Sur votre compte, SasPay ouvre Wave, Orange Money ou carte
                 bancaire, et l’album s’active dès la confirmation.
               </p>
@@ -99,9 +99,9 @@ function Paywall({ album, onPaid, readOnly = false }) {
               {!busy && <ArrowRight className="h-4 w-4" />}
             </button>
           ) : (
-            <div className="mt-5 rounded-xl border border-gold/30 bg-[#fbf4e9] p-4">
-              <p className="text-[12px] font-semibold text-[#7d6134]">Mode démonstration</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-[#7d6134]/90">
+            <div className="mt-5 rounded-xl border border-[#ffd279] bg-[#fff6e2] p-4">
+              <p className="text-[12px] font-semibold text-[#8a6234]">Mode démonstration</p>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-[#8a6234]/90">
                 SasPay n’est pas encore configuré sur cette installation : la clé API manque. En attendant,
                 activez le collector pour tester tout le parcours (dépôt, lien, album public).
               </p>
